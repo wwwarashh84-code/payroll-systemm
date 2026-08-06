@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه جامع حقوق و دستمزد</title>
+<style>
+/* ===================== فونت و متغیرهای پایه ===================== */
+@font-face{
+  font-family:'Vazirmatn';
+  src:local('Vazirmatn'), local('Vazir');
+  font-weight:100 900;
+}
+:root{
+  --bg:#F2F5F6;
+  --bg-panel:#FFFFFF;
+  --bg-elevated:#FFFFFF;
+  --bg-hover:#EEF3F4;
+  --text:#16232B;
+  --text-dim:#5C6E76;
+  --text-faint:#93A3AA;
+  --primary:#0E4B4F;
+  --primary-light:#146A6E;
+  --primary-soft:#E4EFEE;
+  --accent:#C9974C;
+  --accent-soft:#F7EEDD;
+  --border:#E1E7E9;
+  --success:#1E8E5A;
+  --success-soft:#E4F5EC;
+  --danger:#C1442A;
+  --danger-soft:#FBEAE5;
+  --warning:#C9974C;
+  --warning-soft:#FBF1DF;
+  --info:#2E6F9E;
+  --info-soft:#E7F1F8;
+  --radius-sm:8px;
+  --radius:14px;
+  --radius-lg:20px;
+  --shadow-sm:0 1px 2px rgba(15,35,40,.06);
+  --shadow:0 6px 20px rgba(15,35,40,.08);
+  --shadow-lg:0 20px 50px rgba(15,35,40,.18);
+  --font-size-base:15px;
+  --sidebar-w:252px;
+  --font:'Vazirmatn','IRANSans','Segoe UI',Tahoma,Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0C1417;
+  --bg-panel:#121B1F;
+  --bg-elevated:#172226;
+  --bg-hover:#1C2A2F;
+  --text:#E8EFF0;
+  --text-dim:#93A6AC;
+  --text-faint:#5E7278;
+  --primary:#1C8388;
+  --primary-light:#25A0A6;
+  --primary-soft:#12292A;
+  --accent:#DDB877;
+  --accent-soft:#2A2416;
+  --border:#233034;
+  --success:#3BB07B;
+  --success-soft:#13291F;
+  --danger:#E2705A;
+  --danger-soft:#2C1815;
+  --warning:#DDB877;
+  --warning-soft:#2A2416;
+  --info:#5B9BCB;
+  --info-soft:#14232C;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 6px 20px rgba(0,0,0,.35);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.5);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{font-size:var(--font-size-base);}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .25s ease,color .25s ease;
+}
+html{overflow-x:hidden;}
+img,svg{max-width:100%;}
+::selection{background:var(--accent);color:#1c1206;}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--text-faint);}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+svg{display:block;}
+.icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.icon-sm{width:15px;height:15px;}
+.icon-lg{width:26px;height:26px;}
+
+/* ===================== چیدمان کلی ===================== */
+.app-shell{display:flex;min-height:100vh;}
+
+/* ---- سایدبار ---- */
+.sidebar{
+  width:var(--sidebar-w);
+  background:linear-gradient(180deg,#0B3437,#0E4B4F 55%,#0B3437);
+  color:#DCEDEC;
+  display:flex;flex-direction:column;
+  position:fixed;top:0;right:0;bottom:0;
+  z-index:40;
+  transition:transform .25s ease;
+}
+[data-theme="dark"] .sidebar{background:linear-gradient(180deg,#081416,#0F2226 55%,#081416);}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  padding:22px 20px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),#8f6a2c);
+  display:flex;align-items:center;justify-content:center;
+  color:#1c1206;font-weight:800;font-size:16px;flex-shrink:0;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+.brand-text b{display:block;font-size:14.5px;font-weight:700;color:#fff;}
+.brand-text span{display:block;font-size:11px;color:#9FC6C4;margin-top:2px;}
+
+.nav{flex:1;overflow-y:auto;padding:14px 12px 12px;}
+.nav-group-label{font-size:10.5px;color:#7FADAB;margin:14px 10px 6px;letter-spacing:.5px;font-weight:700;}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 12px;margin-bottom:3px;
+  border-radius:10px;color:#C7DEDD;cursor:pointer;
+  font-size:13.6px;font-weight:500;
+  position:relative;transition:background .15s,color .15s;
+  border-inline-start:3px solid transparent;
+  user-select:none;
+}
+.nav-item .icon{width:17px;height:17px;opacity:.85;}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+.nav-item.active{
+  background:rgba(201,151,76,.16);
+  color:#fff;
+  border-inline-start-color:var(--accent);
+}
+.nav-item.active .icon{opacity:1;color:var(--accent);}
+.nav-item .badge{
+  margin-inline-start:auto;background:var(--accent);color:#221805;
+  font-size:10px;font-weight:800;padding:1px 6px;border-radius:20px;
+}
+.sidebar-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#77A3A1;}
+
+/* ---- محتوای اصلی ---- */
+.main{margin-inline-end:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-width:0;}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--bg-panel);
+  border-bottom:1px solid var(--border);
+  padding:14px 26px;
+  display:flex;align-items:center;gap:16px;
+  backdrop-filter:blur(6px);
+}
+.topbar-title{min-width:0;overflow:hidden;}
+.topbar h1{font-size:18px;margin:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.topbar .sub{font-size:12px;color:var(--text-dim);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;padding:8px 12px;width:280px;color:var(--text-dim);
+  margin-inline-start:auto;
+}
+.search-box input{border:none;background:transparent;outline:none;color:var(--text);font-family:inherit;font-size:13px;width:100%;}
+.icon-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg-panel);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text-dim);transition:.15s;
+}
+.icon-btn:hover{background:var(--bg-hover);color:var(--text);}
+.topbar-actions{display:flex;gap:8px;align-items:center;}
+.avatar{
+  width:38px;height:38px;border-radius:10px;background:var(--primary-soft);
+  color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;
+}
+.content{padding:22px 26px 60px;max-width:1500px;width:100%;margin:0 auto;}
+.view{display:none;animation:fadeUp .35s ease;}
+.view.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===================== اجزای عمومی ===================== */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap;}
+.page-head h2{font-size:21px;margin:0 0 4px;font-weight:800;}
+.page-head p{margin:0;font-size:12.5px;color:var(--text-dim);}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 16px;border-radius:10px;border:1px solid transparent;
+  font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap;
+  font-family:inherit;
+}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-light);}
+.btn-accent{background:var(--accent);color:#241a06;}
+.btn-accent:hover{filter:brightness(1.06);}
+.btn-outline{background:transparent;border-color:var(--border);color:var(--text);}
+.btn-outline:hover{background:var(--bg-hover);}
+.btn-ghost{background:var(--bg-hover);color:var(--text-dim);}
+.btn-ghost:hover{color:var(--text);}
+.btn-danger{background:var(--danger-soft);color:var(--danger);}
+.btn-danger:hover{background:var(--danger);color:#fff;}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:8px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+
+.grid{display:grid;gap:16px;}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:1200px){.grid-4{grid-template-columns:repeat(2,1fr);}.grid-3{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:720px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--bg-panel);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);
+}
+.kpi{position:relative;overflow:hidden;}
+.kpi .kpi-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.kpi .kpi-icon{
+  width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:var(--primary-soft);color:var(--primary);
+}
+.kpi.accent .kpi-icon{background:var(--accent-soft);color:#9c7326;}
+.kpi.success .kpi-icon{background:var(--success-soft);color:var(--success);}
+.kpi.danger .kpi-icon{background:var(--danger-soft);color:var(--danger);}
+.kpi .kpi-trend{font-size:11px;font-weight:800;padding:2px 7px;border-radius:20px;background:var(--success-soft);color:var(--success);}
+.kpi .kpi-trend.down{background:var(--danger-soft);color:var(--danger);}
+.kpi .kpi-value{font-size:24px;font-weight:800;margin-top:14px;letter-spacing:.3px;}
+.kpi .kpi-label{font-size:12.5px;color:var(--text-dim);margin-top:4px;}
+
+.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.panel-title h3{font-size:15px;margin:0;font-weight:800;}
+.panel-title .hint{font-size:11.5px;color:var(--text-faint);}
+
+/* جدول‌ها */
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-panel);}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;}
+thead th{
+  background:var(--bg);color:var(--text-dim);font-weight:700;font-size:11.5px;
+  padding:11px 12px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none;
+}
+thead th:hover{color:var(--text);}
+thead th .sort-arrow{font-size:9px;margin-inline-start:4px;opacity:.5;}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr{transition:background .12s;}
+tbody tr:hover{background:var(--bg-hover);}
+.row-check{width:16px;height:16px;accent-color:var(--primary);cursor:pointer;}
+.cell-name{display:flex;align-items:center;gap:9px;}
+.mini-avatar{
+  width:30px;height:30px;border-radius:9px;background:var(--primary-soft);color:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;overflow:hidden;
+}
+.mini-avatar img{width:100%;height:100%;object-fit:cover;}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.tag.green{background:var(--success-soft);color:var(--success);}
+.tag.red{background:var(--danger-soft);color:var(--danger);}
+.tag.gray{background:var(--bg-hover);color:var(--text-dim);}
+.tag.gold{background:var(--accent-soft);color:#9c7326;}
+.tag.blue{background:var(--info-soft);color:var(--info);}
+.row-actions{display:flex;gap:6px;justify-content:flex-end;}
+.act-btn{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg-panel);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-dim);transition:.15s;
+}
+.act-btn:hover{background:var(--bg-hover);color:var(--primary);}
+.act-btn.danger:hover{color:var(--danger);background:var(--danger-soft);}
+
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.toolbar .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.select,.input,textarea.input{
+  border:1px solid var(--border);background:var(--bg-panel);color:var(--text);
+  padding:9px 12px;border-radius:9px;font-size:13px;font-family:inherit;outline:none;transition:border .15s;min-width:0;
+}
+.select:focus,.input:focus{border-color:var(--primary-light);}
+.input-sm{padding:7px 10px;font-size:12.5px;}
+.search-inline{position:relative;}
+.search-inline .icon{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:var(--text-faint);}
+.search-inline input{padding-inline-start:32px;}
+
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 0;font-size:12.5px;color:var(--text-dim);}
+.pagination .pages{display:flex;gap:5px;}
+.page-btn{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg-panel);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--text-dim);
+}
+.page-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+.empty-state{padding:50px 20px;text-align:center;color:var(--text-dim);}
+.empty-state .icon-lg{margin:0 auto 12px;color:var(--text-faint);width:44px;height:44px;}
+.empty-state b{display:block;color:var(--text);margin-bottom:4px;font-size:14px;}
+
+/* فرم‌ها */
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:900px){.form-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:12px;color:var(--text-dim);font-weight:700;}
+.field .req{color:var(--danger);}
+.field .err-msg{font-size:11px;color:var(--danger);display:none;}
+.field.has-error .input,.field.has-error .select{border-color:var(--danger);}
+.field.has-error .err-msg{display:block;}
+.field-full{grid-column:1/-1;}
+
+/* مودال */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(10,20,22,.55);backdrop-filter:blur(2px);
+  display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+}
+.modal-backdrop.open{display:flex;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--bg-panel);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
+  width:100%;max-width:760px;max-height:88vh;display:flex;flex-direction:column;
+  animation:modalIn .25s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);}
+.modal-head h3{margin:0;font-size:16px;font-weight:800;}
+.modal-body{padding:20px 22px;overflow-y:auto;}
+.modal-foot{padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;}
+.modal.modal-sm{max-width:420px;}
+.modal.modal-lg{max-width:980px;}
+@media(max-width:480px){
+  .modal-backdrop{padding:0;align-items:flex-end;}
+  .modal{max-width:100%;max-height:92vh;border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+  .modal-head{padding:14px 16px;}
+  .modal-body{padding:14px 16px;}
+  .modal-foot{padding:12px 16px;flex-wrap:wrap;}
+}
+
+/* توست */
+.toast-wrap{position:fixed;bottom:22px;left:22px;z-index:200;display:flex;flex-direction:column;gap:9px;}
+.toast{
+  background:var(--bg-elevated);border:1px solid var(--border);box-shadow:var(--shadow);
+  border-radius:11px;padding:13px 16px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;
+  min-width:250px;animation:toastIn .25s ease;border-inline-start:4px solid var(--primary);
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+.toast.success{border-inline-start-color:var(--success);}
+.toast.error{border-inline-start-color:var(--danger);}
+.toast.warn{border-inline-start-color:var(--warning);}
+.toast .t-icon{flex-shrink:0;}
+.toast.success .t-icon{color:var(--success);}
+.toast.error .t-icon{color:var(--danger);}
+.toast.warn .t-icon{color:var(--warning);}
+
+/* تولتیپ */
+[data-tip]{position:relative;}
+[data-tip]:hover::after{
+  content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);right:50%;transform:translateX(50%);
+  background:#151f22;color:#fff;font-size:11px;padding:5px 9px;border-radius:6px;white-space:nowrap;z-index:60;
+  box-shadow:var(--shadow);
+}
+
+/* منوی زمینه */
+.ctx-menu{
+  position:fixed;background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;
+  box-shadow:var(--shadow-lg);padding:6px;min-width:170px;z-index:150;display:none;
+}
+.ctx-menu.open{display:block;animation:fadeIn .12s ease;}
+.ctx-item{padding:8px 10px;font-size:12.5px;border-radius:7px;cursor:pointer;display:flex;gap:8px;align-items:center;}
+.ctx-item:hover{background:var(--bg-hover);}
+
+/* پیشرفت / بارگذاری */
+.progress-bar{height:7px;background:var(--bg-hover);border-radius:20px;overflow:hidden;}
+.progress-bar > div{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:20px;transition:width .4s ease;}
+.loading-overlay{
+  position:fixed;inset:0;background:rgba(10,20,22,.4);z-index:300;display:none;align-items:center;justify-content:center;
+}
+.loading-overlay.open{display:flex;}
+.spinner{width:44px;height:44px;border:4px solid rgba(255,255,255,.25);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* تب‌ها */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px;overflow-x:auto;}
+.tab{padding:11px 16px;font-size:13px;font-weight:700;color:var(--text-dim);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--primary);border-color:var(--primary);}
+[data-theme="dark"] .tab.active{color:var(--accent);border-color:var(--accent);}
+
+/* KPI mini row */
+.stat-row{display:flex;gap:14px;flex-wrap:wrap;}
+.stat-chip{
+  flex:1;min-width:150px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px;
+}
+.stat-chip .v{font-size:17px;font-weight:800;}
+.stat-chip .l{font-size:11px;color:var(--text-dim);margin-top:2px;}
+
+/* فیش حقوقی */
+.payslip{background:#fff;color:#1a1a1a;border-radius:14px;padding:28px;box-shadow:var(--shadow);max-width:820px;margin:0 auto;}
+.payslip-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0E4B4F;padding-bottom:14px;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+@media(max-width:480px){.payslip{padding:16px;}.payslip-title{text-align:right;}}
+.payslip-head .co{display:flex;align-items:center;gap:12px;}
+.payslip-head .co b{font-size:16px;display:block;}
+.payslip-head .co span{font-size:11px;color:#666;}
+.payslip-title{text-align:left;}
+.payslip-title b{font-size:15px;color:#0E4B4F;}
+.payslip-title span{font-size:11px;color:#666;display:block;}
+.payslip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;font-size:12px;}
+@media(max-width:640px){.payslip-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:400px){.payslip-grid{grid-template-columns:1fr;}}
+.payslip-grid div b{display:block;color:#888;font-size:10.5px;font-weight:600;}
+.payslip table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:10px;}
+.payslip th{background:#F2F5F6;color:#0E4B4F;padding:8px 10px;text-align:right;font-size:11px;}
+.payslip td{padding:7px 10px;border-bottom:1px solid #eee;}
+.payslip .totals{display:flex;justify-content:space-between;background:#0E4B4F;color:#fff;padding:12px 16px;border-radius:10px;font-weight:800;font-size:14px;margin-top:6px;}
+.payslip .signs{display:flex;justify-content:space-between;margin-top:36px;font-size:11.5px;color:#555;}
+.payslip .signs div{text-align:center;width:30%;border-top:1px dashed #ccc;padding-top:8px;}
+.payslip .qr{width:64px;height:64px;}
+
+/* چاپ */
+@media print{
+  body *{visibility:hidden;}
+  #printArea, #printArea *{visibility:visible;}
+  #printArea{position:absolute;inset:0;width:100%;padding:0;margin:0;}
+  .no-print{display:none!important;}
+}
+
+/* موبایل */
+.menu-toggle{display:none;}
+@media(max-width:980px){
+  .sidebar{transform:translateX(100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-inline-end:0;}
+  .menu-toggle{display:flex;}
+  .search-box{width:150px;}
+}
+@media(max-width:560px){
+  .search-box{display:none;}
+  .content{padding:16px;}
+  .topbar{padding:12px 16px;gap:10px;}
+  .icon-btn{width:34px;height:34px;}
+  .avatar{width:34px;height:34px;font-size:12px;}
+  .topbar-actions{gap:6px;}
+}
+@media(max-width:380px){
+  .topbar h1{font-size:16px;}
+  .topbar .sub{display:none;}
+}
+.overlay-dim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35;display:none;}
+.overlay-dim.show{display:block;}
+
+.color-dot{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;display:inline-block;}
+.color-dot.active{border-color:var(--text);}
+.switch{position:relative;width:42px;height:24px;border-radius:20px;background:var(--border);cursor:pointer;flex-shrink:0;transition:.2s;}
+.switch::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+.switch.on{background:var(--primary);}
+.switch.on::after{inset-inline-start:21px;}
+.divider{height:1px;background:var(--border);margin:18px 0;}
+.muted{color:var(--text-dim);font-size:12.5px;}
+.small{font-size:11.5px;}
+.mono{font-family:'Courier New',monospace;letter-spacing:.5px;}
+.text-success{color:var(--success);}
+.text-danger{color:var(--danger);}
+.badge-count{background:var(--danger);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:20px;margin-inline-start:auto;}
+</style>
+</head>
+<body>
+
+<!-- ===================== آیکون‌های SVG ===================== -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="ic-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></symbol>
+<symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="8.5" r="2.6"/><path d="M15.5 14.3c2.9.4 5 2.4 5 5.7"/></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h6M9 17h6M9 9h2"/></symbol>
+<symbol id="ic-wallet" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="14" rx="3"/><path d="M2.5 10h19"/><circle cx="17" cy="14.5" r="1.4"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="ic-percent" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M4 20 20 4"/></symbol>
+<symbol id="ic-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="4"/><rect x="4" y="13" width="16" height="8"/><path d="M12 9v12"/><path d="M12 9C9 9 8 6.5 9.5 5S12 5 12 9c0-4 2-5.5 3.5-4S15 9 12 9z"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5.5l3.5 2"/></symbol>
+<symbol id="ic-plane" viewBox="0 0 24 24"><path d="m2 15 20-8-6 19-3-8-8-3z"/></symbol>
+<symbol id="ic-bank" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7"/><path d="M4 10v10h16V10"/><path d="M9 14v4M12 14v4M15 14v4"/><path d="M2 20h20"/></symbol>
+<symbol id="ic-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M11 20V4M18 20v-7"/><path d="M2 20h20"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.5-2.4.6a7.6 7.6 0 0 0-2.6-1.5L14 2h-4l-.4 2.6a7.6 7.6 0 0 0-2.6 1.5l-2.4-.6-2 3.5 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.5 2.4-.6a7.6 7.6 0 0 0 2.6 1.5L10 22h4l.4-2.6a7.6 7.6 0 0 0 2.6-1.5l2.4.6 2-3.5z"/></symbol>
+<symbol id="ic-backup" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.4-4.4"/></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24"><path d="M18 9.5a6 6 0 0 0-12 0c0 5.5-2 7-2 7h16s-2-1.5-2-7"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="ic-edit" viewBox="0 0 24 24"><path d="m17 3 4 4-11 11H6v-4z"/></symbol>
+<symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="ic-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 17v4h12v-4"/></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></symbol>
+<symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M4 21h16"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12 6 6L20 6"/></symbol>
+<symbol id="ic-warn" viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 9v5M12 17h.01"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="ic-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></symbol>
+<symbol id="ic-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="ic-trend" viewBox="0 0 24 24"><path d="M3 17 10 10l4 4 7-8"/><path d="M17 6h4v4"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.6 7.2.9-5.3 5 1.4 7.2-6.4-3.6-6.4 3.6 1.4-7.2-5.3-5 7.2-.9z"/></symbol>
+<symbol id="ic-id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.3"/><path d="M5 17c0-1.8 1.4-3 3-3s3 1.2 3 3"/><path d="M14 9h6M14 13h6M14 17h4"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+<symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.4-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 21v-5h5"/></symbol>
+</defs>
+</svg>
+
+<div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="overlay-dim no-print" id="overlayDim"></div>
+<div class="ctx-menu" id="ctxMenu"></div>
+
+<div class="app-shell">
+  <!-- ===================== سایدبار ===================== -->
+  <aside class="sidebar no-print" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark">ح</div>
+      <div class="brand-text">
+        <b id="brandName">سامانه حقوق و دستمزد</b>
+        <span>مدیریت یکپارچه منابع انسانی</span>
+      </div>
+    </div>
+    <nav class="nav" id="navMenu"></nav>
+    <div class="sidebar-foot">نسخه ۱٫۰ · ذخیره‌سازی محلی مرورگر</div>
+  </aside>
+
+  <!-- ===================== محتوای اصلی ===================== -->
+  <div class="main">
+    <header class="topbar no-print">
+      <button class="icon-btn menu-toggle" id="menuToggleBtn"><svg class="icon"><use href="#ic-menu"/></svg></button>
+      <div class="topbar-title">
+        <h1 id="pageTitle">داشبورد</h1>
+        <div class="sub" id="pageSub">نمای کلی وضعیت حقوق و دستمزد سازمان</div>
+      </div>
+      <div class="search-box">
+        <svg class="icon icon-sm"><use href="#ic-search"/></svg>
+        <input type="text" id="globalSearch" placeholder="جستجوی سریع پرسنل...">
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" data-tip="حالت شب/روز"><svg class="icon"><use href="#ic-moon"/></svg></button>
+        <button class="icon-btn" id="notifBtn" data-tip="اعلان‌ها"><svg class="icon"><use href="#ic-bell"/></svg></button>
+        <div class="avatar" id="userAvatar">مد</div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ---------- داشبورد ---------- -->
+      <section class="view" id="view-dashboard">
+        <div class="page-head">
+          <div><h2>داشبورد مدیریتی</h2><p>خلاصه عملکرد حقوق و دستمزد در یک نگاه</p></div>
+        </div>
+        <div class="grid grid-4" id="kpiRow"></div>
+        <div class="grid grid-2" style="margin-top:16px">
+          <div class="card">
+            <div class="panel-title"><h3>روند هزینه حقوق (۶ ماه اخیر)</h3><span class="hint">میلیون تومان</span></div>
+            <canvas id="chartTrend" height="220"></canvas>
+          </div>
+          <div class="card">
+            <div class="panel-title"><h3>ترکیب هزینه حقوق ماه جاری</h3><span class="hint">درصد</span></div>
+            <canvas id="chartPie" height="220"></canvas>
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-top:16px">
+          <div class="card">
+            <div class="panel-title"><h3>بیشترین و کمترین حقوق</h3></div>
+            <div id="topBottomList"></div>
+          </div>
+          <div class="card">
+            <div class="panel-title"><h3>آخرین فعالیت‌ها</h3></div>
+            <div id="recentActivity" class="small"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- پرسنل ---------- -->
+      <section class="view" id="view-personnel">
+        <div class="page-head">
+          <div><h2>تعریف پرسنل</h2><p>مدیریت اطلاعات هویتی، شغلی و بانکی کارکنان</p></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-outline" id="btnBulkDeletePersonnel"><svg class="icon icon-sm"><use href="#ic-trash"/></svg> حذف گروهی</button>
+            <button class="btn btn-primary" id="btnNewPersonnel"><svg class="icon icon-sm"><use href="#ic-plus"/></svg> پرسنل جدید</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="search-inline" style="flex:1;min-width:200px">
+            <svg class="icon icon-sm"><use href="#ic-search"/></svg>
+            <input class="input" style="width:100%" id="personnelSearch" placeholder="جستجو بر اساس نام، کد پرسنلی، کد ملی...">
+          </div>
+          <div class="filters">
+            <select class="select" id="personnelUnitFilter"><option value="">همه واحدها</option></select>
+            <select class="select" id="personnelStatusFilter">
+              <option value="">همه وضعیت‌ها</option><option value="active">فعال</option><option value="inactive">غیرفعال</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="personnelTable"></table></div>
+        <div class="pagination" id="personnelPagination"></div>
+      </section>
+
+      <!-- ---------- احکام حقوقی ---------- -->
+      <section class="view" id="view-decrees">
+        <div class="page-head">
+          <div><h2>احکام حقوقی</h2><p>ثبت و مدیریت احکام کارگزینی و اقلام مزایای ثابت</p></div>
+          <button class="btn btn-primary" id="btnNewDecree"><svg class="icon icon-sm"><use href="#ic-plus"/></svg> حکم جدید</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-inline" style="flex:1;min-width:200px">
+            <svg class="icon icon-sm"><use href="#ic-search"/></svg>
+            <input class="input" style="width:100%" id="decreeSearch" placeholder="جستجو بر اساس نام پرسنل یا شماره حکم...">
+          </div>
+        </div>
+        <div class="table-wrap"><table id="decreeTable"></table></div>
+        <div class="pagination" id="decreePagination"></div>
+      </section>
+
+      <!-- ---------- کارکرد ماهانه ---------- -->
+      <section class="view" id="view-attendance">
+        <div class="page-head">
+          <div><h2>کارکرد ماهانه</h2><p>ثبت کارکرد، غیبت، مرخصی و اضافه‌کاری پرسنل</p></div>
+          <div style="display:flex;gap:8px">
+            <select class="select" id="attMonthSelect"></select>
+            <select class="select" id="attYearSelect"></select>
+            <button class="btn btn-primary" id="btnNewAttendance"><svg class="icon icon-sm"><use href="#ic-plus"/></svg> ثبت کارکرد</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="attendanceTable"></table></div>
+        <div class="pagination" id="attendancePagination"></div>
+      </section>
+
+      <!-- ---------- حقوق و دستمزد (اجرای محاسبات) ---------- -->
+      <section class="view" id="view-payroll">
+        <div class="page-head">
+          <div><h2>حقوق و دستمزد</h2><p>اجرای محاسبه حقوق ماهانه و صدور فیش حقوقی</p></div>
+          <div style="display:flex;gap:8px">
+            <select class="select" id="payMonthSelect"></select>
+            <select class="select" id="payYearSelect"></select>
+            <button class="btn btn-accent" id="btnRunPayroll"><svg class="icon icon-sm"><use href="#ic-play"/></svg> محاسبه حقوق ماه</button>
+          </div>
+        </div>
+        <div class="stat-row" id="payrollStatRow" style="margin-bottom:16px"></div>
+        <div class="table-wrap"><table id="payrollTable"></table></div>
+        <div class="pagination" id="payrollPagination"></div>
+      </section>
+
+      <!-- ---------- بیمه ---------- -->
+      <section class="view" id="view-insurance">
+        <div class="page-head">
+          <div><h2>بیمه تأمین اجتماعی</h2><p>گزارش سهم بیمه کارگر و کارفرما بر اساس آخرین محاسبات حقوق</p></div>
+          <div style="display:flex;gap:8px">
+            <select class="select" id="insMonthSelect"></select>
+            <select class="select" id="insYearSelect"></select>
+          </div>
+        </div>
+        <div class="stat-row" id="insuranceStatRow" style="margin-bottom:16px"></div>
+        <div class="table-wrap"><table id="insuranceTable"></table></div>
+      </section>
+
+      <!-- ---------- مالیات ---------- -->
+      <section class="view" id="view-tax">
+        <div class="page-head">
+          <div><h2>مالیات حقوق</h2><p>محاسبه پلکانی مالیات بر اساس جدول معافیت و نرخ‌های تنظیمات</p></div>
+          <div style="display:flex;gap:8px">
+            <select class="select" id="taxMonthSelect"></select>
+            <select class="select" id="taxYearSelect"></select>
+          </div>
+        </div>
+        <div class="grid grid-2" style="margin-bottom:16px">
+          <div class="card">
+            <div class="panel-title"><h3>جدول پلکانی مالیات (تنظیمات فعلی)</h3></div>
+            <div class="table-wrap"><table id="taxBracketTable"></table></div>
+          </div>
+          <div class="card">
+            <div class="panel-title"><h3>خلاصه مالیات ماه</h3></div>
+            <div class="stat-row" id="taxStatRow"></div>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="taxTable"></table></div>
+      </section>
+
+      <!-- ---------- عیدی ---------- -->
+      <section class="view" id="view-eidi">
+        <div class="page-head">
+          <div><h2>عیدی و پاداش پایان سال</h2><p>محاسبه عیدی بر اساس حداقل دستمزد و سقف تنظیم‌شده</p></div>
+          <div style="display:flex;gap:8px">
+            <select class="select" id="eidiYearSelect"></select>
+            <button class="btn btn-accent" id="btnCalcEidi"><svg class="icon icon-sm"><use href="#ic-gift"/></svg> محاسبه عیدی همه پرسنل فعال</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="eidiTable"></table></div>
+      </section>
+
+      <!-- ---------- سنوات ---------- -->
+      <section class="view" id="view-sanavat">
+        <div class="page-head">
+          <div><h2>سنوات (پایان خدمت)</h2><p>محاسبه سنوات بر اساس سابقه کار و آخرین حکم حقوقی</p></div>
+          <button class="btn btn-accent" id="btnCalcSanavat"><svg class="icon icon-sm"><use href="#ic-layers"/></svg> محاسبه سنوات همه پرسنل</button>
+        </div>
+        <div class="table-wrap"><table id="sanavatTable"></table></div>
+      </section>
+
+      <!-- ---------- مرخصی ---------- -->
+      <section class="view" id="view-leave">
+        <div class="page-head">
+          <div><h2>مرخصی</h2><p>مانده و مصرف مرخصی استحقاقی و بدون حقوق پرسنل</p></div>
+        </div>
+        <div class="table-wrap"><table id="leaveTable"></table></div>
+      </section>
+
+      <!-- ---------- ماموریت ---------- -->
+      <section class="view" id="view-mission">
+        <div class="page-head">
+          <div><h2>مأموریت</h2><p>ثبت مأموریت‌های اداری پرسنل و فوق‌العاده مربوطه</p></div>
+          <button class="btn btn-primary" id="btnNewMission"><svg class="icon icon-sm"><use href="#ic-plus"/></svg> ثبت مأموریت</button>
+        </div>
+        <div class="table-wrap"><table id="missionTable"></table></div>
+      </section>
+
+      <!-- ---------- وام ---------- -->
+      <section class="view" id="view-loans">
+        <div class="page-head">
+          <div><h2>وام و مساعده</h2><p>مدیریت وام‌های پرداختی و اقساط ماهانه</p></div>
+          <button class="btn btn-primary" id="btnNewLoan"><svg class="icon icon-sm"><use href="#ic-plus"/></svg> ثبت وام جدید</button>
+        </div>
+        <div class="table-wrap"><table id="loanTable"></table></div>
+      </section>
+
+      <!-- ---------- کسورات ---------- -->
+      <section class="view" id="view-deductions">
+        <div class="page-head">
+          <div><h2>کسورات</h2><p>ثبت کسورات متفرقه پرسنل (جریمه، تعهدات، سایر)</p></div>
+          <button class="btn btn-primary" id="btnNewDeduction"><svg class="icon icon-sm"><use href="#ic-minus"/></svg> کسر جدید</button>
+        </div>
+        <div class="table-wrap"><table id="deductionTable"></table></div>
+      </section>
+
+      <!-- ---------- مزایا ---------- -->
+      <section class="view" id="view-benefits">
+        <div class="page-head">
+          <div><h2>مزایای متفرقه</h2><p>ثبت مزایای غیر ثابت پرسنل برای ماه مشخص</p></div>
+          <button class="btn btn-primary" id="btnNewBenefit"><svg class="icon icon-sm"><use href="#ic-plus"/></svg> مزایای جدید</button>
+        </div>
+        <div class="table-wrap"><table id="benefitTable"></table></div>
+      </section>
+
+      <!-- ---------- گزارشات ---------- -->
+      <section class="view" id="view-reports">
+        <div class="page-head">
+          <div><h2>گزارشات</h2><p>گزارش‌های جامع حقوق، بیمه، مالیات و پرسنل</p></div>
+        </div>
+        <div class="tabs" id="reportTabs"></div>
+        <div class="toolbar">
+          <div class="filters">
+            <select class="select" id="repMonthSelect"></select>
+            <select class="select" id="repYearSelect"></select>
+            <button class="btn btn-outline btn-sm" id="btnPrintReport"><svg class="icon icon-sm"><use href="#ic-print"/></svg> چاپ</button>
+            <button class="btn btn-outline btn-sm" id="btnExportReport"><svg class="icon icon-sm"><use href="#ic-download"/></svg> خروجی CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="reportTable"></table></div>
+      </section>
+
+      <!-- ---------- تنظیمات ---------- -->
+      <section class="view" id="view-settings">
+        <div class="page-head"><div><h2>تنظیمات</h2><p>پارامترهای محاسباتی، ظاهری و اطلاعات شرکت</p></div></div>
+        <div class="tabs" id="settingsTabs">
+          <div class="tab active" data-tab="general">عمومی</div>
+          <div class="tab" data-tab="appearance">ظاهر</div>
+          <div class="tab" data-tab="formula">فرمول‌های حقوقی</div>
+          <div class="tab" data-tab="tax">جدول مالیات</div>
+        </div>
+        <div id="settingsPanels"></div>
+      </section>
+
+      <!-- ---------- پشتیبان‌گیری ---------- -->
+      <section class="view" id="view-backup">
+        <div class="page-head"><div><h2>پشتیبان‌گیری و بازیابی</h2><p>خروجی و ورودی کامل اطلاعات سامانه</p></div></div>
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="kpi-icon" style="margin-bottom:12px"><svg class="icon icon-lg" style="color:var(--primary)"><use href="#ic-download"/></svg></div>
+            <h3 style="margin:0 0 6px">خروجی گرفتن (Export)</h3>
+            <p class="muted">دریافت فایل JSON شامل تمام اطلاعات پرسنل، احکام، کارکرد و تنظیمات.</p>
+            <button class="btn btn-primary" id="btnExportJson" style="margin-top:10px">دانلود فایل پشتیبان</button>
+          </div>
+          <div class="card">
+            <div class="kpi-icon" style="margin-bottom:12px"><svg class="icon icon-lg" style="color:var(--info)"><use href="#ic-upload"/></svg></div>
+            <h3 style="margin:0 0 6px">بازیابی اطلاعات (Import)</h3>
+            <p class="muted">بارگذاری فایل پشتیبان JSON و جایگزینی اطلاعات فعلی.</p>
+            <input type="file" id="importFileInput" accept="application/json" style="display:none">
+            <button class="btn btn-outline" id="btnImportJson" style="margin-top:10px">انتخاب فایل پشتیبان</button>
+          </div>
+          <div class="card">
+            <div class="kpi-icon" style="margin-bottom:12px;background:var(--danger-soft);color:var(--danger);width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center"><svg class="icon icon-lg"><use href="#ic-trash"/></svg></div>
+            <h3 style="margin:0 0 6px">پاک‌سازی کامل اطلاعات</h3>
+            <p class="muted">حذف غیرقابل بازگشت تمام داده‌های ذخیره‌شده در این مرورگر.</p>
+            <button class="btn btn-danger" id="btnResetAll" style="margin-top:10px">پاک کردن همه اطلاعات</button>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="panel-title"><h3>وضعیت فضای ذخیره‌سازی</h3></div>
+          <div class="progress-bar"><div id="storageBar" style="width:2%"></div></div>
+          <p class="muted small" id="storageInfo" style="margin-top:8px">در حال محاسبه...</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== مودال عمومی ===================== -->
+<div class="modal-backdrop no-print" id="modalBackdrop">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <h3 id="modalTitle">عنوان</h3>
+      <button class="icon-btn" id="modalCloseBtn"><svg class="icon"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- ===================== ناحیه چاپ فیش ===================== -->
+<div id="printArea" style="display:none"></div>
+
+<script>
+'use strict';
+/* =========================================================================================
+   سامانه جامع حقوق و دستمزد
+   کدنویسی کاملاً ماژولار - تمام محاسبات از طریق کلاس PayrollEngine و تنظیمات قابل تغییر انجام می‌شود
+   ========================================================================================= */
+
+/* ---------------------------------------------------------------------------------------
+   1) ابزارهای کمکی عمومی (Utils)
+--------------------------------------------------------------------------------------- */
+const Utils = {
+  uid(prefix){ return (prefix||'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); },
+
+  // فرمت عدد به صورت جدا شده با کاما
+  fmt(n){
+    n = Math.round(Number(n)||0);
+    return n.toLocaleString('en-US');
+  },
+  fmtMoney(n){ return Utils.fmt(n) + ' ' + (Store.settings.currencyLabel || 'تومان'); },
+  toNum(v){ const n = parseFloat(String(v).replace(/,/g,'')); return isNaN(n)?0:n; },
+
+  // اعتبارسنجی کد ملی ایران
+  validateNationalId(code){
+    code = String(code||'').trim();
+    if(!/^\d{10}$/.test(code)) return false;
+    if(/^(\d)\1{9}$/.test(code)) return false;
+    const check = +code[9];
+    let sum = 0;
+    for(let i=0;i<9;i++) sum += (+code[i]) * (10-i);
+    const rem = sum % 11;
+    return (rem < 2 && check === rem) || (rem >= 2 && check === 11-rem);
+  },
+  // اعتبارسنجی شماره شبا (ساده - فرمت و طول)
+  validateSheba(v){
+    v = String(v||'').replace(/\s/g,'').toUpperCase();
+    if(v.startsWith('IR')) v = v.slice(2);
+    return /^\d{24}$/.test(v);
+  },
+  // اعتبارسنجی شماره کارت با الگوریتم لوهن
+  validateCard(v){
+    v = String(v||'').replace(/\D/g,'');
+    if(v.length !== 16) return false;
+    let sum = 0;
+    for(let i=0;i<16;i++){
+      let d = +v[i];
+      if(i%2===0){ d*=2; if(d>9) d-=9; }
+      sum += d;
+    }
+    return sum % 10 === 0;
+  },
+  validateMobile(v){ return /^09\d{9}$/.test(String(v||'').trim()); },
+
+  escapeHtml(s){
+    return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  },
+
+  debounce(fn, wait){
+    let t; return (...a)=>{ clearTimeout(t); t = setTimeout(()=>fn(...a), wait); };
+  },
+
+  download(filename, content, mime){
+    const blob = new Blob([content], {type: mime || 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  },
+
+  toCSV(rows, headers){
+    const lines = [headers.join(',')];
+    rows.forEach(r=>{
+      lines.push(headers.map(h=>{
+        let v = r[h] ?? '';
+        v = String(v).replace(/"/g,'""');
+        return /[",\n]/.test(v) ? `"${v}"` : v;
+      }).join(','));
+    });
+    return '\uFEFF' + lines.join('\n');
+  }
+};
+
+/* ---------------------------------------------------------------------------------------
+   2) تقویم شمسی - تبدیل جلالی <-> میلادی (الگوریتم استاندارد جلالی)
+--------------------------------------------------------------------------------------- */
+const Jalali = {
+  div(a,b){ return ~~(a/b); },
+  mod(a,b){ return a - ~~(a/b)*b; },
+  gLeap(gy){ return ((gy%4===0 && gy%100!==0) || gy%400===0); },
+  j2d(jy,jm,jd){
+    let jy2 = jy - 979;
+    let j_dayNo = 365*jy2 + Jalali.div(jy2,33)*8 + Jalali.div(Jalali.mod(jy2,33)+3,4);
+    for(let i=0;i<jm-1;i++) j_dayNo += (i<6)?31:30;
+    j_dayNo += jd - 1;
+    let g_dayNo = j_dayNo + 79;
+    let gy2 = 1600 + 400*Jalali.div(g_dayNo,146097);
+    g_dayNo = Jalali.mod(g_dayNo,146097);
+    let leap = true;
+    if(g_dayNo >= 36525){
+      g_dayNo--;
+      gy2 += 100*Jalali.div(g_dayNo,36524);
+      g_dayNo = Jalali.mod(g_dayNo,36524);
+      if(g_dayNo >= 365) g_dayNo++; else leap=false;
+    }
+    gy2 += 4*Jalali.div(g_dayNo,1461);
+    g_dayNo = Jalali.mod(g_dayNo,1461);
+    if(g_dayNo >= 366){
+      leap = false;
+      g_dayNo--;
+      gy2 += Jalali.div(g_dayNo,365);
+      g_dayNo = Jalali.mod(g_dayNo,365);
+    }
+    const gDaysInMonth = [31,(leap?29:28),31,30,31,30,31,31,30,31,30,31];
+    let gm2 = 0;
+    while(gm2<12 && g_dayNo >= gDaysInMonth[gm2]){ g_dayNo -= gDaysInMonth[gm2]; gm2++; }
+    return [gy2, gm2+1, g_dayNo+1];
+  },
+  d2j(gy,gm,gd){
+    let gy2 = gy - 1600;
+    let gm2 = gm - 1;
+    let gd2 = gd - 1;
+    let g_dayNo = 365*gy2 + Jalali.div(gy2+3,4) - Jalali.div(gy2+99,100) + Jalali.div(gy2+399,400);
+    const gDaysInMonth = [31,(Jalali.gLeap(gy)?29:28),31,30,31,30,31,31,30,31,30,31];
+    for(let i=0;i<gm2;i++) g_dayNo += gDaysInMonth[i];
+    g_dayNo += gd2;
+    let j_dayNo = g_dayNo - 79;
+    const j_np = Jalali.div(j_dayNo,12053);
+    j_dayNo = Jalali.mod(j_dayNo,12053);
+    let jy = 979 + 33*j_np + 4*Jalali.div(j_dayNo,1461);
+    j_dayNo = Jalali.mod(j_dayNo,1461);
+    if(j_dayNo >= 366){
+      jy += Jalali.div(j_dayNo-1,365);
+      j_dayNo = Jalali.mod(j_dayNo-1,365);
+    }
+    const jDaysInMonth = [31,31,31,31,31,31,30,30,30,30,30,29];
+    let jm = 0;
+    while(jm<12 && j_dayNo >= jDaysInMonth[jm]){ j_dayNo -= jDaysInMonth[jm]; jm++; }
+    return [jy, jm+1, j_dayNo+1];
+  },
+  today(){
+    const d = new Date();
+    return Jalali.d2j(d.getFullYear(), d.getMonth()+1, d.getDate());
+  },
+  todayStr(){ const [y,m,d] = Jalali.today(); return `${y}/${String(m).padStart(2,'0')}/${String(d).padStart(2,'0')}`; },
+  gDateToJalaliStr(dateObj){
+    if(!dateObj) return '-';
+    const d = new Date(dateObj);
+    if(isNaN(d.getTime())) return '-';
+    const [y,m,dd] = Jalali.d2j(d.getFullYear(), d.getMonth()+1, d.getDate());
+    return `${y}/${String(m).padStart(2,'0')}/${String(dd).padStart(2,'0')}`;
+  },
+  jalaliStrToGDate(jstr){
+    if(!jstr) return null;
+    const parts = String(jstr).split('/').map(Number);
+    if(parts.length!==3 || parts.some(isNaN)) return null;
+    const [gy,gm,gd] = Jalali.j2d(parts[0],parts[1],parts[2]);
+    return new Date(gy,gm-1,gd);
+  },
+  monthNames: ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],
+  yearsOfServiceFrom(jHireDateStr){
+    if(!jHireDateStr) return 0;
+    const hireG = Jalali.jalaliStrToGDate(jHireDateStr);
+    if(!hireG) return 0;
+    const diffMs = Date.now() - hireG.getTime();
+    return Math.max(0, diffMs / (1000*60*60*24*365.25));
+  }
+};
+
+/* ---------------------------------------------------------------------------------------
+   3) لایه ذخیره‌سازی (LocalStorage)
+--------------------------------------------------------------------------------------- */
+const DEFAULT_SETTINGS = {
+  companyName: 'شرکت نمونه صنعت آریا',
+  companyAddress: 'تهران، خیابان ولیعصر، ساختمان مرکزی',
+  companyLogo: '',
+  currencyLabel: 'تومان',
+  dateFormat: 'jalali',
+  theme: 'light',
+  accentColor: '#C9974C',
+  fontSize: 15,
+  // پارامترهای پایه محاسباتی (کاملاً قابل تنظیم)
+  minWage: 7000000,
+  housingAllowance: 900000,
+  foodVoucher: 1200000,
+  childAllowanceRate: 0.10,      // درصدی از حداقل دستمزد به ازای هر فرزند
+  childAllowanceMaxCount: 2,
+  marriageAllowanceRate: 0.10,   // درصدی از حداقل دستمزد برای حق تأهل
+  workingDaysPerMonth: 30,
+  workingHoursPerDay: 7.33,
+  overtimeMultiplier: 1.4,
+  nightShiftMultiplier: 1.35,
+  fridayMultiplier: 1.4,
+  holidayMultiplier: 1.4,
+  missionDailyAmount: 500000,
+  insuranceEmployeeRate: 0.07,
+  insuranceEmployerRate: 0.20,
+  unemploymentInsuranceRate: 0.03,
+  insuranceCeiling: 70000000,
+  taxMonthlyExemption: 12000000,
+  eidiMultiplier: 2,
+  eidiCap: 45000000,
+  severanceBaseOnLatestDecree: true,
+  taxBrackets: [
+    {upTo: 15000000, rate: 0},
+    {upTo: 25000000, rate: 10},
+    {upTo: 40000000, rate: 15},
+    {upTo: 70000000, rate: 20},
+    {upTo: null, rate: 30}
+  ]
+};
+
+class StorageManager{
+  constructor(){
+    this.NS = 'payrollSuite_v1_';
+    this.keys = ['employees','decrees','attendance','payrollRuns','loans','deductions','benefits','missions','settings','activityLog'];
+    this._load();
+  }
+  _load(){
+    this.employees   = this._get('employees', []);
+    this.decrees     = this._get('decrees', []);
+    this.attendance  = this._get('attendance', []);
+    this.payrollRuns = this._get('payrollRuns', []);
+    this.loans       = this._get('loans', []);
+    this.deductions  = this._get('deductions', []);
+    this.benefits    = this._get('benefits', []);
+    this.missions    = this._get('missions', []);
+    this.activityLog = this._get('activityLog', []);
+    this.settings    = Object.assign({}, DEFAULT_SETTINGS, this._get('settings', {}));
+    if(this.employees.length === 0) this._seedDemoData();
+  }
+  _get(key, fallback){
+    try{
+      const raw = localStorage.getItem(this.NS+key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch(e){ return fallback; }
+  }
+  save(key){
+    try{ localStorage.setItem(this.NS+key, JSON.stringify(this[key])); }
+    catch(e){ Toast.show('خطا در ذخیره‌سازی اطلاعات (فضای مرورگر پر است)', 'error'); }
+  }
+  saveAll(){ this.keys.forEach(k=>this.save(k)); }
+  log(msg){
+    this.activityLog.unshift({id:Utils.uid('log'), msg, at: Jalali.todayStr(), ts: Date.now()});
+    this.activityLog = this.activityLog.slice(0,40);
+    this.save('activityLog');
+  }
+  storageSizeKB(){
+    let total = 0;
+    this.keys.forEach(k=>{ total += (localStorage.getItem(this.NS+k)||'').length; });
+    return (total/1024).toFixed(1);
+  }
+  _seedDemoData(){
+    const units = ['تولید','مالی','منابع انسانی','فناوری اطلاعات','فروش'];
+    const positions = ['کارشناس','سرپرست','کارمند','مدیر واحد','تکنسین'];
+    const firstNames = ['علی','محمد','رضا','فاطمه','زهرا','حسین','مریم','سارا','امیر','نگار'];
+    const lastNames = ['محمدی','حسینی','کریمی','رضایی','احمدی','موسوی','صادقی','نجفی','قاسمی','رحیمی'];
+    for(let i=1;i<=8;i++){
+      const emp = {
+        id: Utils.uid('emp'),
+        code: 'P' + String(1000+i),
+        firstName: firstNames[i%firstNames.length],
+        lastName: lastNames[i%lastNames.length],
+        nationalId: '00' + (10000000 + i*137),
+        birthCertNo: String(1000+i*3),
+        birthDate: `${1365+i}/0${(i%9)+1}/1${i%9}`,
+        hireDate: `${1398+((i)%5)}/0${(i%9)+1}/0${(i%8)+1}`,
+        contractType: i%3===0 ? 'موقت' : 'دائم',
+        position: positions[i%positions.length],
+        unit: units[i%units.length],
+        education: i%2===0 ? 'کارشناسی' : 'کاردانی',
+        insuranceNo: String(90000000+i*211),
+        accountNo: String(100000000000+i*98765),
+        cardNo: '6037' + String(991234500000+i*11111).slice(0,12),
+        bank: 'ملی ایران',
+        shebaNo: 'IR' + String(100000000000000000000000+i*333333333),
+        mobile: '0912' + String(1000000+i*7654).slice(0,7),
+        address: 'تهران',
+        maritalStatus: i%2===0 ? 'متاهل' : 'مجرد',
+        childrenCount: i%2===0 ? (i%3) : 0,
+        photo: '',
+        active: i !== 7
+      };
+      this.employees.push(emp);
+      this.decrees.push({
+        id: Utils.uid('dec'), employeeId: emp.id, decreeNo: 'D-'+(2000+i), effectiveDate: emp.hireDate,
+        baseSalary: 8500000 + i*350000, housing: DEFAULT_SETTINGS.housingAllowance, foodVoucher: DEFAULT_SETTINGS.foodVoucher,
+        childAllowance: emp.childrenCount * DEFAULT_SETTINGS.minWage * DEFAULT_SETTINGS.childAllowanceRate,
+        marriageAllowance: emp.maritalStatus==='متاهل' ? DEFAULT_SETTINGS.minWage*DEFAULT_SETTINGS.marriageAllowanceRate : 0,
+        jobAllowance: 500000, attractionAllowance: 300000, hardshipAllowance: i%3===0?400000:0,
+        responsibilityAllowance: i%4===0?600000:0, supervisionAllowance: 0, managementAllowance: 0,
+        climateAllowance:0, shiftWorkAllowance: i%5===0?350000:0, shiftAllowance:0, clothingAllowance:150000,
+        transportAllowance:400000, foodAllowance:0, otherBenefits:0
+      });
+    }
+    this.save('employees'); this.save('decrees');
+    this.log('داده‌های نمونه اولیه بارگذاری شد');
+  }
+}
+const Store = new StorageManager();
+
+/* ---------------------------------------------------------------------------------------
+   4) موتور محاسباتی حقوق و دستمزد (PayrollEngine) - ماژولار و مبتنی بر تنظیمات
+--------------------------------------------------------------------------------------- */
+const TaxEngine = {
+  // محاسبه مالیات پلکانی ماهانه بر اساس درآمد مشمول
+  calc(taxableMonthly){
+    const brackets = Store.settings.taxBrackets;
+    let remaining = Math.max(0, taxableMonthly);
+    let tax = 0, lower = 0;
+    for(const b of brackets){
+      const upTo = b.upTo === null ? Infinity : b.upTo;
+      const span = Math.min(remaining, upTo - lower);
+      if(span > 0){
+        tax += span * (b.rate/100);
+        remaining -= span;
+      }
+      lower = upTo;
+      if(remaining<=0) break;
+    }
+    return Math.round(tax);
+  }
+};
+
+const InsuranceEngine = {
+  calc(grossSalary){
+    const s = Store.settings;
+    const base = Math.min(grossSalary, s.insuranceCeiling);
+    const employee = Math.round(base * s.insuranceEmployeeRate);
+    const employerBase = Math.round(base * s.insuranceEmployerRate);
+    const unemployment = Math.round(base * s.unemploymentInsuranceRate);
+    return { base, employee, employerBase, unemployment, employerTotal: employerBase+unemployment };
+  }
+};
+
+const PayrollEngine = {
+  fixedItemsOf(decree){
+    if(!decree) return 0;
+    const keys = ['baseSalary','housing','foodVoucher','childAllowance','marriageAllowance','jobAllowance',
+      'attractionAllowance','hardshipAllowance','responsibilityAllowance','supervisionAllowance','managementAllowance',
+      'climateAllowance','shiftWorkAllowance','shiftAllowance','clothingAllowance','transportAllowance','foodAllowance','otherBenefits'];
+    return keys.reduce((sum,k)=> sum + (Utils.toNum(decree[k])||0), 0);
+  },
+  // محاسبه کامل فیش حقوقی یک پرسنل برای یک ماه/سال مشخص
+  calcForEmployee(employee, jy, jm){
+    const s = Store.settings;
+    const decree = App.latestDecreeFor(employee.id, jy, jm);
+    const att = Store.attendance.find(a=>a.employeeId===employee.id && a.year===jy && a.month===jm) || {
+      workDays: s.workingDaysPerMonth, absenceDays:0, annualLeaveDays:0, unpaidLeaveDays:0,
+      overtimeHours:0, nightHours:0, fridayHours:0, holidayHours:0, delayHours:0, earlyLeaveHours:0,
+      missionDays:0, missionHours:0, shiftCount:0
+    };
+    const fixedTotal = PayrollEngine.fixedItemsOf(decree);
+    const dailyBase = fixedTotal / (s.workingDaysPerMonth || 30);
+    const hourlyBase = dailyBase / (s.workingHoursPerDay || 7.33);
+
+    const presentDays = Math.max(0, s.workingDaysPerMonth - (Utils.toNum(att.absenceDays)) - (Utils.toNum(att.unpaidLeaveDays)));
+    const presenceBasedPay = dailyBase * presentDays;
+
+    const overtimePay = hourlyBase * s.overtimeMultiplier * (Utils.toNum(att.overtimeHours));
+    const nightPay    = hourlyBase * s.nightShiftMultiplier * (Utils.toNum(att.nightHours));
+    const fridayPay   = hourlyBase * s.fridayMultiplier * (Utils.toNum(att.fridayHours));
+    const holidayPay  = hourlyBase * s.holidayMultiplier * (Utils.toNum(att.holidayHours));
+    const missionPay  = (s.missionDailyAmount * (Utils.toNum(att.missionDays))) + (hourlyBase * (Utils.toNum(att.missionHours)));
+    const delayDeduct = hourlyBase * ((Utils.toNum(att.delayHours)) + (Utils.toNum(att.earlyLeaveHours)));
+
+    const monthBenefits = Store.benefits.filter(b=>b.employeeId===employee.id && b.year===jy && b.month===jm)
+      .reduce((sum,b)=> sum + Utils.toNum(b.amount), 0);
+    const monthDeductions = Store.deductions.filter(d=>d.employeeId===employee.id && d.year===jy && d.month===jm)
+      .reduce((sum,d)=> sum + Utils.toNum(d.amount), 0);
+
+    // قسط وام فعال در این ماه
+    let loanInstallment = 0;
+    Store.loans.filter(l=>l.employeeId===employee.id).forEach(l=>{
+      const start = Jalali.jalaliStrToGDate(l.startDate);
+      if(!start) return;
+      const [sy,sm] = Jalali.d2j(start.getFullYear(), start.getMonth()+1, start.getDate());
+      const monthIndex = (jy - sy)*12 + (jm - sm);
+      if(monthIndex >= 0 && monthIndex < Utils.toNum(l.installmentsCount)){
+        loanInstallment += Utils.toNum(l.installmentAmount);
+      }
+    });
+
+    const grossSalary = Math.round(presenceBasedPay + overtimePay + nightPay + fridayPay + holidayPay + missionPay + monthBenefits - delayDeduct);
+    const insurance = InsuranceEngine.calc(grossSalary);
+    const taxable = Math.max(0, grossSalary - insurance.employee - s.taxMonthlyExemption);
+    const tax = TaxEngine.calc(taxable);
+    const totalDeductions = insurance.employee + tax + loanInstallment + monthDeductions;
+    const netPay = Math.max(0, grossSalary - totalDeductions);
+
+    return {
+      employeeId: employee.id, year: jy, month: jm,
+      fixedTotal, dailyBase, hourlyBase, presentDays,
+      presenceBasedPay: Math.round(presenceBasedPay),
+      overtimePay: Math.round(overtimePay), nightPay: Math.round(nightPay), fridayPay: Math.round(fridayPay),
+      holidayPay: Math.round(holidayPay), missionPay: Math.round(missionPay), delayDeduct: Math.round(delayDeduct),
+      monthBenefits, monthDeductions, loanInstallment,
+      grossSalary, insuranceEmployee: insurance.employee, insuranceEmployerTotal: insurance.employerTotal,
+      insuranceBase: insurance.base, taxable, tax, totalDeductions, netPay,
+      decreeSnapshot: decree
+    };
+  },
+  eidiFor(employee){
+    const s = Store.settings;
+    const raw = s.eidiMultiplier * s.minWage;
+    return Math.round(Math.min(raw, s.eidiCap));
+  },
+  sanavatFor(employee){
+    const decree = App.latestDecreeFor(employee.id, 9999, 12);
+    const fixedTotal = PayrollEngine.fixedItemsOf(decree);
+    const years = Jalali.yearsOfServiceFrom(employee.hireDate);
+    return { years: years, amount: Math.round(fixedTotal * years) };
+  }
+};
+
+/* ---------------------------------------------------------------------------------------
+   5) کامپوننت‌های عمومی رابط کاربری: Toast / Modal / ContextMenu / Loading
+--------------------------------------------------------------------------------------- */
+const Toast = {
+  show(msg, type){
+    type = type || 'info';
+    const icons = {success:'ic-check', error:'ic-warn', warn:'ic-warn', info:'ic-info'};
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.innerHTML = `<svg class="icon t-icon"><use href="#${icons[type]||'ic-info'}"/></svg><span>${Utils.escapeHtml(msg)}</span>`;
+    document.getElementById('toastWrap').appendChild(el);
+    setTimeout(()=>{ el.style.opacity='0'; el.style.transition='.3s'; setTimeout(()=>el.remove(),300); }, 3400);
+  }
+};
+
+const Loading = {
+  show(){ document.getElementById('loadingOverlay').classList.add('open'); },
+  hide(){ document.getElementById('loadingOverlay').classList.remove('open'); }
+};
+
+const Modal = {
+  open(opts){
+    const title = opts.title, bodyHtml = opts.bodyHtml, footHtml = opts.footHtml, size = opts.size;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = bodyHtml;
+    document.getElementById('modalFoot').innerHTML = footHtml || '';
+    const box = document.getElementById('modalBox');
+    box.classList.remove('modal-sm','modal-lg');
+    if(size) box.classList.add(size);
+    document.getElementById('modalBackdrop').classList.add('open');
+  },
+  close(){ document.getElementById('modalBackdrop').classList.remove('open'); },
+  confirm(opts){
+    const title = opts.title, message = opts.message, danger = opts.danger, onConfirm = opts.onConfirm;
+    Modal.open({
+      title: title, size:'modal-sm',
+      bodyHtml: `<p style="line-height:1.9">${Utils.escapeHtml(message)}</p>`,
+      footHtml: `<button class="btn btn-ghost" id="mConfCancel">انصراف</button>
+                 <button class="btn ${danger?'btn-danger':'btn-primary'}" id="mConfOk">تأیید</button>`
+    });
+    document.getElementById('mConfCancel').onclick = Modal.close;
+    document.getElementById('mConfOk').onclick = function(){ Modal.close(); onConfirm(); };
+  }
+};
+document.getElementById('modalCloseBtn').onclick = Modal.close;
+document.getElementById('modalBackdrop').addEventListener('click', function(e){ if(e.target.id==='modalBackdrop') Modal.close(); });
+
+const CtxMenu = {
+  open(x,y,items){
+    const el = document.getElementById('ctxMenu');
+    el.innerHTML = items.map(it=>`<div class="ctx-item" data-act="${it.act}"><svg class="icon icon-sm"><use href="#${it.icon}"/></svg>${it.label}</div>`).join('');
+    el.style.left = Math.min(x, window.innerWidth-190)+'px';
+    el.style.top = Math.min(y, window.innerHeight-160)+'px';
+    el.classList.add('open');
+    el.onclick = function(e){
+      const item = e.target.closest('.ctx-item');
+      if(item){ const act = items.find(function(i){ return i.act===item.dataset.act; }); if(act) act.run(); }
+      CtxMenu.close();
+    };
+  },
+  close(){ document.getElementById('ctxMenu').classList.remove('open'); }
+};
+document.addEventListener('click', function(e){ if(!e.target.closest('#ctxMenu')) CtxMenu.close(); });
+
+/* ---------------------------------------------------------------------------------------
+   6) تعریف منو
+--------------------------------------------------------------------------------------- */
+const MENU = [
+  {group:'اصلی', items:[
+    {id:'dashboard', label:'داشبورد', icon:'ic-dashboard'},
+  ]},
+  {group:'پرسنل', items:[
+    {id:'personnel', label:'تعریف پرسنل', icon:'ic-users'},
+    {id:'decrees', label:'احکام حقوقی', icon:'ic-doc'},
+  ]},
+  {group:'حقوق و دستمزد', items:[
+    {id:'attendance', label:'کارکرد ماهانه', icon:'ic-clock'},
+    {id:'payroll', label:'حقوق و دستمزد', icon:'ic-wallet'},
+    {id:'insurance', label:'بیمه', icon:'ic-shield'},
+    {id:'tax', label:'مالیات', icon:'ic-percent'},
+    {id:'eidi', label:'عیدی', icon:'ic-gift'},
+    {id:'sanavat', label:'سنوات', icon:'ic-layers'},
+  ]},
+  {group:'سایر موارد', items:[
+    {id:'leave', label:'مرخصی', icon:'ic-calendar'},
+    {id:'mission', label:'مأموریت', icon:'ic-plane'},
+    {id:'loans', label:'وام', icon:'ic-bank'},
+    {id:'deductions', label:'کسورات', icon:'ic-minus'},
+    {id:'benefits', label:'مزایا', icon:'ic-plus'},
+  ]},
+  {group:'مدیریت', items:[
+    {id:'reports', label:'گزارشات', icon:'ic-chart'},
+    {id:'settings', label:'تنظیمات', icon:'ic-settings'},
+    {id:'backup', label:'پشتیبان‌گیری', icon:'ic-backup'},
+  ]},
+];
+const PAGE_META = {
+  dashboard:['داشبورد مدیریتی','نمای کلی وضعیت حقوق و دستمزد سازمان'],
+  personnel:['تعریف پرسنل','مدیریت اطلاعات هویتی، شغلی و بانکی کارکنان'],
+  decrees:['احکام حقوقی','ثبت و مدیریت احکام کارگزینی'],
+  attendance:['کارکرد ماهانه','ثبت کارکرد و غیبت پرسنل'],
+  payroll:['حقوق و دستمزد','اجرای محاسبه حقوق ماهانه'],
+  insurance:['بیمه تأمین اجتماعی','گزارش سهم بیمه'],
+  tax:['مالیات حقوق','محاسبه پلکانی مالیات'],
+  eidi:['عیدی و پاداش','محاسبه عیدی پایان سال'],
+  sanavat:['سنوات','محاسبه پایان خدمت'],
+  leave:['مرخصی','مانده مرخصی پرسنل'],
+  mission:['مأموریت','مأموریت‌های اداری'],
+  loans:['وام و مساعده','مدیریت اقساط'],
+  deductions:['کسورات','کسورات متفرقه'],
+  benefits:['مزایای متفرقه','مزایای غیر ثابت'],
+  reports:['گزارشات','گزارش‌های جامع سامانه'],
+  settings:['تنظیمات','پارامترهای سامانه'],
+  backup:['پشتیبان‌گیری','خروجی و ورودی اطلاعات'],
+};
+
+/* ---------------------------------------------------------------------------------------
+   7) کنترلر اصلی برنامه (App)
+--------------------------------------------------------------------------------------- */
+const App = {
+  state: {
+    route: 'dashboard',
+    personnel: {page:1, pageSize:8, sortKey:'code', sortDir:1, search:'', unit:'', status:'', selected:new Set()},
+    decrees: {page:1, pageSize:8, search:''},
+    attendance: {page:1, pageSize:8, month:0, year:0},
+    payroll: {page:1, pageSize:8, month:0, year:0},
+    report: {tab:'payroll', month:0, year:0},
+  },
+
+  init(){
+    const t = Jalali.today(); const jy = t[0], jm = t[1];
+    ['attendance','payroll','report'].forEach(function(k){ App.state[k].year=jy; App.state[k].month=jm; });
+    document.documentElement.setAttribute('data-theme', Store.settings.theme);
+    document.documentElement.style.setProperty('--accent', Store.settings.accentColor);
+    document.documentElement.style.fontSize = Store.settings.fontSize + 'px';
+    document.getElementById('brandName').textContent = Store.settings.companyName;
+    document.getElementById('brandMark').textContent = Store.settings.companyName[0]||'ح';
+    this.renderSidebar();
+    this.bindGlobal();
+    this.populateMonthYearSelectors();
+    this.navigate('dashboard');
+  },
+
+  latestDecreeFor(employeeId, jy, jm){
+    const list = Store.decrees.filter(function(d){ return d.employeeId===employeeId; });
+    if(list.length===0) return null;
+    // ساده‌سازی: جدیدترین حکم ثبت‌شده (بر اساس ترتیب آرایه) به عنوان حکم جاری در نظر گرفته می‌شود
+    return list[list.length-1];
+  },
+
+  renderSidebar(){
+    const nav = document.getElementById('navMenu');
+    nav.innerHTML = MENU.map(function(g){
+      return '<div class="nav-group-label">'+g.group+'</div>' +
+      g.items.map(function(it){
+        return '<div class="nav-item '+(App.state.route===it.id?'active':'')+'" data-route="'+it.id+'">'+
+          '<svg class="icon"><use href="#'+it.icon+'"/></svg><span>'+it.label+'</span></div>';
+      }).join('');
+    }).join('');
+    nav.querySelectorAll('.nav-item').forEach(function(el){
+      el.addEventListener('click', function(){ App.navigate(el.dataset.route); });
+    });
+  },
+
+  navigate(route){
+    this.state.route = route;
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    document.getElementById('view-'+route).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(function(el){ el.classList.toggle('active', el.dataset.route===route); });
+    document.getElementById('pageTitle').textContent = PAGE_META[route][0];
+    document.getElementById('pageSub').textContent = PAGE_META[route][1];
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlayDim').classList.remove('show');
+    Router.render(route);
+  },
+
+  populateMonthYearSelectors(){
+    const t = Jalali.today(); const jy = t[0], jm = t[1];
+    const years = []; for(let y=jy-2;y<=jy+1;y++) years.push(y);
+    const monthOptHtml = Jalali.monthNames.map(function(m,i){ return '<option value="'+(i+1)+'">'+m+'</option>'; }).join('');
+    const yearOptHtml = years.map(function(y){ return '<option value="'+y+'">'+y+'</option>'; }).join('');
+    ['attMonthSelect','payMonthSelect','insMonthSelect','taxMonthSelect','repMonthSelect'].forEach(function(id){
+      document.getElementById(id).innerHTML = monthOptHtml;
+    });
+    ['attYearSelect','payYearSelect','insYearSelect','taxYearSelect','repYearSelect'].forEach(function(id){
+      document.getElementById(id).innerHTML = yearOptHtml;
+    });
+    document.getElementById('eidiYearSelect').innerHTML = yearOptHtml;
+    ['attMonthSelect','payMonthSelect','insMonthSelect','taxMonthSelect','repMonthSelect'].forEach(function(id){ document.getElementById(id).value = jm; });
+    ['attYearSelect','payYearSelect','insYearSelect','taxYearSelect','repYearSelect','eidiYearSelect'].forEach(function(id){ document.getElementById(id).value = jy; });
+
+    document.getElementById('attMonthSelect').onchange = function(e){ App.state.attendance.month=+e.target.value; Router.render('attendance'); };
+    document.getElementById('attYearSelect').onchange = function(e){ App.state.attendance.year=+e.target.value; Router.render('attendance'); };
+    document.getElementById('payMonthSelect').onchange = function(e){ App.state.payroll.month=+e.target.value; Router.render('payroll'); };
+    document.getElementById('payYearSelect').onchange = function(e){ App.state.payroll.year=+e.target.value; Router.render('payroll'); };
+    document.getElementById('insMonthSelect').onchange = function(){ Router.render('insurance'); };
+    document.getElementById('insYearSelect').onchange = function(){ Router.render('insurance'); };
+    document.getElementById('taxMonthSelect').onchange = function(){ Router.render('tax'); };
+    document.getElementById('taxYearSelect').onchange = function(){ Router.render('tax'); };
+    document.getElementById('repMonthSelect').onchange = function(e){ App.state.report.month=+e.target.value; Router.render('reports'); };
+    document.getElementById('repYearSelect').onchange = function(e){ App.state.report.year=+e.target.value; Router.render('reports'); };
+  },
+
+  bindGlobal(){
+    document.getElementById('menuToggleBtn').onclick = function(){
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('overlayDim').classList.add('show');
+    };
+    document.getElementById('overlayDim').onclick = function(){
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlayDim').classList.remove('show');
+    };
+    document.getElementById('themeToggle').onclick = function(){
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur==='dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      Store.settings.theme = next; Store.save('settings');
+      document.getElementById('themeToggle').innerHTML = '<svg class="icon"><use href="#'+(next==='dark'?'ic-sun':'ic-moon')+'"/></svg>';
+      if(App.state.route==='dashboard') Router.render('dashboard');
+    };
+    document.getElementById('notifBtn').onclick = function(){
+      const items = Store.activityLog.slice(0,8);
+      Modal.open({
+        title:'آخرین فعالیت‌ها', size:'modal-sm',
+        bodyHtml: items.length ? items.map(function(l){ return '<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px">'+Utils.escapeHtml(l.msg)+'<div class="muted small">'+l.at+'</div></div>'; }).join('') : '<p class="muted">فعالیتی ثبت نشده است.</p>',
+        footHtml: '<button class="btn btn-ghost" onclick="Modal.close()">بستن</button>'
+      });
+    };
+    document.getElementById('globalSearch').addEventListener('input', Utils.debounce(function(e){
+      const q = e.target.value.trim();
+      if(q.length>0){ App.state.personnel.search=q; App.navigate('personnel'); }
+    }, 400));
+  }
+};
+
+/* ---------------------------------------------------------------------------------------
+   8) Router - رندر هر بخش
+--------------------------------------------------------------------------------------- */
+const Router = {
+  render(route){
+    const fn = this['render_'+route];
+    if(fn) fn.call(this);
+  },
+
+  /* ---------- داشبورد ---------- */
+  render_dashboard(){
+    const active = Store.employees.filter(function(e){ return e.active; });
+    const t = Jalali.today(); const jy = t[0], jm = t[1];
+    const monthRuns = Store.payrollRuns.filter(function(r){ return r.year===jy && r.month===jm; });
+    const results = monthRuns.length ? monthRuns : active.map(function(e){ return PayrollEngine.calcForEmployee(e, jy, jm); });
+
+    const totalNet = results.reduce(function(s,r){ return s+r.netPay; },0);
+    const totalInsurance = results.reduce(function(s,r){ return s+r.insuranceEmployee+r.insuranceEmployerTotal; },0);
+    const totalTax = results.reduce(function(s,r){ return s+r.tax; },0);
+    const totalOvertimeH = Store.attendance.filter(function(a){ return a.year===jy&&a.month===jm; }).reduce(function(s,a){ return s+Utils.toNum(a.overtimeHours); },0);
+
+    const kpis = [
+      {label:'تعداد پرسنل فعال', value: active.length + ' نفر', icon:'ic-users', cls:''},
+      {label:'جمع حقوق پرداختی ماه جاری', value: Utils.fmtMoney(totalNet), icon:'ic-wallet', cls:'success'},
+      {label:'جمع هزینه بیمه (کارگر+کارفرما)', value: Utils.fmtMoney(totalInsurance), icon:'ic-shield', cls:'accent'},
+      {label:'جمع مالیات حقوق', value: Utils.fmtMoney(totalTax), icon:'ic-percent', cls:'danger'},
+    ];
+    document.getElementById('kpiRow').innerHTML = kpis.map(function(k){
+      return '<div class="card kpi '+k.cls+'">'+
+        '<div class="kpi-top"><div class="kpi-icon"><svg class="icon"><use href="#'+k.icon+'"/></svg></div></div>'+
+        '<div class="kpi-value">'+k.value+'</div>'+
+        '<div class="kpi-label">'+k.label+'</div></div>';
+    }).join('');
+
+    // بالاترین و کمترین حقوق
+    const sorted = results.slice().sort(function(a,b){ return b.netPay-a.netPay; });
+    const top = sorted[0], bottom = sorted[sorted.length-1];
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? e.firstName+' '+e.lastName : '-'; };
+    let topBottomHtml = '<p class="muted">داده‌ای برای نمایش وجود ندارد.</p>';
+    if(top && bottom){
+      topBottomHtml =
+        '<div class="stat-row">'+
+          '<div class="stat-chip"><div class="v text-success">'+Utils.fmtMoney(top.netPay)+'</div><div class="l">بیشترین حقوق خالص · '+nameOf(top.employeeId)+'</div></div>'+
+          '<div class="stat-chip"><div class="v text-danger">'+Utils.fmtMoney(bottom.netPay)+'</div><div class="l">کمترین حقوق خالص · '+nameOf(bottom.employeeId)+'</div></div>'+
+          '<div class="stat-chip"><div class="v">'+Utils.fmt(totalOvertimeH)+' ساعت</div><div class="l">جمع اضافه‌کاری ماه</div></div>'+
+        '</div>';
+    }
+    document.getElementById('topBottomList').innerHTML = topBottomHtml;
+
+    document.getElementById('recentActivity').innerHTML = Store.activityLog.slice(0,6).map(function(l){
+      return '<div style="padding:7px 0;border-bottom:1px solid var(--border)">• '+Utils.escapeHtml(l.msg)+' <span class="muted">('+l.at+')</span></div>';
+    }).join('') || '<p class="muted">فعالیتی ثبت نشده است.</p>';
+
+    // نمودار روند ۶ ماه اخیر
+    const trendLabels = [], trendValues = [];
+    for(let i=5;i>=0;i--){
+      let m = jm-i, y = jy;
+      while(m<1){ m+=12; y--; }
+      const runs = Store.payrollRuns.filter(function(r){ return r.year===y && r.month===m; });
+      const sum = runs.length ? runs.reduce(function(s,r){ return s+r.netPay; },0) : (i===0?totalNet:0);
+      trendLabels.push(Jalali.monthNames[m-1]);
+      trendValues.push(Math.round(sum/1000000));
+    }
+    Charts.bar(document.getElementById('chartTrend'), trendLabels, trendValues);
+    Charts.pie(document.getElementById('chartPie'), [
+      {label:'خالص پرداختی', value: totalNet, color: cssv('--primary')},
+      {label:'بیمه', value: totalInsurance, color: cssv('--accent')},
+      {label:'مالیات', value: totalTax, color: cssv('--danger')},
+    ]);
+  },
+
+  /* ---------- پرسنل ---------- */
+  render_personnel(){
+    const st = App.state.personnel;
+    const unitSelect = document.getElementById('personnelUnitFilter');
+    const units = Array.from(new Set(Store.employees.map(function(e){ return e.unit; })));
+    if(unitSelect.options.length<=1){
+      unitSelect.innerHTML = '<option value="">همه واحدها</option>' + units.map(function(u){ return '<option value="'+u+'">'+u+'</option>'; }).join('');
+    }
+    document.getElementById('personnelSearch').value = st.search;
+    document.getElementById('personnelSearch').oninput = Utils.debounce(function(e){ st.search=e.target.value; st.page=1; Router.render_personnel(); },300);
+    document.getElementById('personnelUnitFilter').onchange = function(e){ st.unit=e.target.value; st.page=1; Router.render_personnel(); };
+    document.getElementById('personnelStatusFilter').onchange = function(e){ st.status=e.target.value; st.page=1; Router.render_personnel(); };
+    document.getElementById('btnNewPersonnel').onclick = function(){ Forms.openPersonnelForm(); };
+    document.getElementById('btnBulkDeletePersonnel').onclick = function(){
+      if(st.selected.size===0) return Toast.show('ابتدا پرسنل مورد نظر را انتخاب کنید','warn');
+      Modal.confirm({title:'حذف گروهی', message:'آیا از حذف '+st.selected.size+' پرسنل انتخاب‌شده اطمینان دارید؟', danger:true, onConfirm:function(){
+        Store.employees = Store.employees.filter(function(e){ return !st.selected.has(e.id); });
+        Store.save('employees'); st.selected.clear();
+        Store.log('حذف گروهی پرسنل انجام شد'); Toast.show('پرسنل انتخاب‌شده حذف شدند','success');
+        Router.render_personnel();
+      }});
+    };
+
+    let list = Store.employees.filter(function(e){
+      if(st.search){
+        const q = st.search.toLowerCase();
+        const hay = (e.firstName+' '+e.lastName+' '+e.code+' '+e.nationalId).toLowerCase();
+        if(hay.indexOf(q)===-1) return false;
+      }
+      if(st.unit && e.unit!==st.unit) return false;
+      if(st.status==='active' && !e.active) return false;
+      if(st.status==='inactive' && e.active) return false;
+      return true;
+    });
+    list.sort(function(a,b){
+      const av = (a[st.sortKey]!=null?a[st.sortKey]:''), bv=(b[st.sortKey]!=null?b[st.sortKey]:'');
+      return (av>bv?1:av<bv?-1:0) * st.sortDir;
+    });
+
+    const total = list.length;
+    const totalPages = Math.max(1, Math.ceil(total/st.pageSize));
+    st.page = Math.min(st.page, totalPages);
+    const pageItems = list.slice((st.page-1)*st.pageSize, st.page*st.pageSize);
+
+    const cols = [
+      {k:'code', label:'کد پرسنلی'}, {k:'name', label:'نام و نام‌خانوادگی'}, {k:'nationalId', label:'کد ملی'},
+      {k:'unit', label:'واحد'}, {k:'position', label:'سمت'}, {k:'hireDate', label:'تاریخ استخدام'},
+      {k:'mobile', label:'موبایل'}, {k:'active', label:'وضعیت'}, {k:'actions', label:''}
+    ];
+    const table = document.getElementById('personnelTable');
+    table.innerHTML =
+      '<thead><tr>'+
+        '<th style="width:34px"><input type="checkbox" class="row-check" id="selAllPersonnel"></th>'+
+        cols.map(function(c){ return '<th data-k="'+c.k+'">'+c.label+(c.k===st.sortKey?'<span class="sort-arrow">'+(st.sortDir>0?'▲':'▼')+'</span>':'')+'</th>'; }).join('')+
+      '</tr></thead><tbody>'+
+      (pageItems.length===0 ? '<tr><td colspan="9"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-users"/></svg><b>پرسنلی یافت نشد</b><div>می‌توانید پرسنل جدید ثبت کنید یا فیلترها را تغییر دهید.</div></div></td></tr>' : '')+
+      pageItems.map(function(e){
+        return '<tr data-id="'+e.id+'">'+
+          '<td><input type="checkbox" class="row-check rowsel" data-id="'+e.id+'" '+(st.selected.has(e.id)?'checked':'')+'></td>'+
+          '<td>'+e.code+'</td>'+
+          '<td><div class="cell-name"><div class="mini-avatar">'+(e.photo?'<img src="'+e.photo+'">':(e.firstName[0]||'')+(e.lastName[0]||''))+'</div><div>'+e.firstName+' '+e.lastName+'</div></div></td>'+
+          '<td class="mono">'+e.nationalId+'</td>'+
+          '<td>'+e.unit+'</td>'+
+          '<td>'+e.position+'</td>'+
+          '<td>'+e.hireDate+'</td>'+
+          '<td class="mono">'+e.mobile+'</td>'+
+          '<td>'+(e.active?'<span class="tag green">فعال</span>':'<span class="tag red">غیرفعال</span>')+'</td>'+
+          '<td><div class="row-actions">'+
+            '<button class="act-btn" data-act="view" data-tip="مشاهده"><svg class="icon icon-sm"><use href="#ic-eye"/></svg></button>'+
+            '<button class="act-btn" data-act="edit" data-tip="ویرایش"><svg class="icon icon-sm"><use href="#ic-edit"/></svg></button>'+
+            '<button class="act-btn danger" data-act="del" data-tip="حذف"><svg class="icon icon-sm"><use href="#ic-trash"/></svg></button>'+
+          '</div></td></tr>';
+      }).join('') +
+      '</tbody>';
+
+    table.querySelectorAll('thead th[data-k]').forEach(function(th){
+      th.onclick = function(){
+        const k = th.dataset.k; if(k==='actions') return;
+        if(st.sortKey===k) st.sortDir*=-1; else { st.sortKey=k; st.sortDir=1; }
+        Router.render_personnel();
+      };
+    });
+    document.getElementById('selAllPersonnel').onchange = function(e){
+      pageItems.forEach(function(it){ e.target.checked ? st.selected.add(it.id) : st.selected.delete(it.id); });
+      Router.render_personnel();
+    };
+    table.querySelectorAll('.rowsel').forEach(function(cb){
+      cb.onchange = function(){ cb.checked? st.selected.add(cb.dataset.id): st.selected.delete(cb.dataset.id); };
+    });
+    table.querySelectorAll('[data-act]').forEach(function(btn){
+      btn.onclick = function(){
+        const id = btn.closest('tr').dataset.id;
+        const emp = Store.employees.find(function(x){ return x.id===id; });
+        if(btn.dataset.act==='view') Forms.viewPersonnel(emp);
+        if(btn.dataset.act==='edit') Forms.openPersonnelForm(emp);
+        if(btn.dataset.act==='del') Modal.confirm({title:'حذف پرسنل', message:'آیا از حذف "'+emp.firstName+' '+emp.lastName+'" اطمینان دارید؟', danger:true, onConfirm:function(){
+          Store.employees = Store.employees.filter(function(x){ return x.id!==id; }); Store.save('employees');
+          Store.log('پرسنل '+emp.firstName+' '+emp.lastName+' حذف شد'); Toast.show('پرسنل حذف شد','success');
+          Router.render_personnel();
+        }});
+      };
+    });
+    table.querySelectorAll('tbody tr[data-id]').forEach(function(tr){
+      tr.oncontextmenu = function(e){
+        e.preventDefault();
+        const emp = Store.employees.find(function(x){ return x.id===tr.dataset.id; });
+        CtxMenu.open(e.clientX, e.clientY, [
+          {act:'view', label:'مشاهده', icon:'ic-eye', run:function(){ Forms.viewPersonnel(emp); }},
+          {act:'edit', label:'ویرایش', icon:'ic-edit', run:function(){ Forms.openPersonnelForm(emp); }},
+          {act:'del', label:'حذف', icon:'ic-trash', run:function(){
+            Store.employees = Store.employees.filter(function(x){ return x.id!==emp.id; }); Store.save('employees'); Router.render_personnel();
+          }},
+        ]);
+      };
+    });
+    Pagination.render('personnelPagination', st.page, totalPages, function(p){ st.page=p; Router.render_personnel(); }, total, st.pageSize);
+  },
+
+  /* ---------- احکام حقوقی ---------- */
+  render_decrees(){
+    const st = App.state.decrees;
+    document.getElementById('btnNewDecree').onclick = function(){ Forms.openDecreeForm(); };
+    document.getElementById('decreeSearch').oninput = Utils.debounce(function(e){ st.search=e.target.value; st.page=1; Router.render_decrees(); },300);
+
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+    let list = Store.decrees.filter(function(d){
+      if(!st.search) return true;
+      const q = st.search.toLowerCase();
+      return (nameOf(d.employeeId)+' '+d.decreeNo).toLowerCase().indexOf(q)!==-1;
+    });
+    const total = list.length, totalPages = Math.max(1, Math.ceil(total/st.pageSize));
+    st.page = Math.min(st.page, totalPages);
+    const items = list.slice((st.page-1)*st.pageSize, st.page*st.pageSize);
+
+    document.getElementById('decreeTable').innerHTML =
+      '<thead><tr><th>شماره حکم</th><th>پرسنل</th><th>تاریخ اجرا</th><th>پایه حقوق</th><th>جمع مزایای ثابت</th><th></th></tr></thead><tbody>'+
+      (items.length===0?'<tr><td colspan="6"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-doc"/></svg><b>حکمی ثبت نشده</b></div></td></tr>':'')+
+      items.map(function(d){
+        return '<tr data-id="'+d.id+'">'+
+          '<td class="mono">'+d.decreeNo+'</td>'+
+          '<td>'+nameOf(d.employeeId)+'</td>'+
+          '<td>'+d.effectiveDate+'</td>'+
+          '<td>'+Utils.fmtMoney(d.baseSalary)+'</td>'+
+          '<td><b>'+Utils.fmtMoney(PayrollEngine.fixedItemsOf(d))+'</b></td>'+
+          '<td><div class="row-actions">'+
+            '<button class="act-btn" data-act="edit" data-tip="ویرایش"><svg class="icon icon-sm"><use href="#ic-edit"/></svg></button>'+
+            '<button class="act-btn danger" data-act="del" data-tip="حذف"><svg class="icon icon-sm"><use href="#ic-trash"/></svg></button>'+
+          '</div></td></tr>';
+      }).join('') + '</tbody>';
+    document.querySelectorAll('#decreeTable [data-act]').forEach(function(btn){
+      btn.onclick = function(){
+        const id = btn.closest('tr').dataset.id;
+        const dec = Store.decrees.find(function(x){ return x.id===id; });
+        if(btn.dataset.act==='edit') Forms.openDecreeForm(dec);
+        if(btn.dataset.act==='del') Modal.confirm({title:'حذف حکم', message:'آیا از حذف این حکم اطمینان دارید؟', danger:true, onConfirm:function(){
+          Store.decrees = Store.decrees.filter(function(x){ return x.id!==id; }); Store.save('decrees'); Toast.show('حکم حذف شد','success'); Router.render_decrees();
+        }});
+      };
+    });
+    Pagination.render('decreePagination', st.page, totalPages, function(p){ st.page=p; Router.render_decrees(); }, total, st.pageSize);
+  },
+
+  /* ---------- کارکرد ماهانه ---------- */
+  render_attendance(){
+    const st = App.state.attendance;
+    document.getElementById('attMonthSelect').value = st.month;
+    document.getElementById('attYearSelect').value = st.year;
+    document.getElementById('btnNewAttendance').onclick = function(){ Forms.openAttendanceForm(null, st.year, st.month); };
+
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+    const list = Store.attendance.filter(function(a){ return a.year===st.year && a.month===st.month; });
+    const totalPages = Math.max(1, Math.ceil(list.length/st.pageSize));
+    st.page = Math.min(st.page, totalPages);
+    const items = list.slice((st.page-1)*st.pageSize, st.page*st.pageSize);
+
+    document.getElementById('attendanceTable').innerHTML =
+      '<thead><tr><th>پرسنل</th><th>کارکرد</th><th>غیبت</th><th>مرخصی استحقاقی</th><th>مرخصی بی‌حقوق</th><th>اضافه‌کاری(س)</th><th>شب‌کاری(س)</th><th>جمعه‌کاری(س)</th><th>تأخیر(س)</th><th></th></tr></thead><tbody>'+
+      (items.length===0?'<tr><td colspan="10"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-clock"/></svg><b>کارکردی برای این ماه ثبت نشده</b></div></td></tr>':'')+
+      items.map(function(a){
+        return '<tr data-id="'+a.id+'"><td>'+nameOf(a.employeeId)+'</td><td>'+a.workDays+'</td><td>'+a.absenceDays+'</td><td>'+a.annualLeaveDays+'</td>'+
+        '<td>'+a.unpaidLeaveDays+'</td><td>'+a.overtimeHours+'</td><td>'+a.nightHours+'</td><td>'+a.fridayHours+'</td><td>'+a.delayHours+'</td>'+
+        '<td><div class="row-actions">'+
+          '<button class="act-btn" data-act="edit" data-tip="ویرایش"><svg class="icon icon-sm"><use href="#ic-edit"/></svg></button>'+
+          '<button class="act-btn danger" data-act="del" data-tip="حذف"><svg class="icon icon-sm"><use href="#ic-trash"/></svg></button>'+
+        '</div></td></tr>';
+      }).join('') + '</tbody>';
+    document.querySelectorAll('#attendanceTable [data-act]').forEach(function(btn){
+      btn.onclick = function(){
+        const id = btn.closest('tr').dataset.id;
+        const rec = Store.attendance.find(function(x){ return x.id===id; });
+        if(btn.dataset.act==='edit') Forms.openAttendanceForm(rec, st.year, st.month);
+        if(btn.dataset.act==='del') Modal.confirm({title:'حذف کارکرد', message:'آیا از حذف این رکورد کارکرد اطمینان دارید؟', danger:true, onConfirm:function(){
+          Store.attendance = Store.attendance.filter(function(x){ return x.id!==id; }); Store.save('attendance'); Toast.show('رکورد حذف شد','success'); Router.render_attendance();
+        }});
+      };
+    });
+    Pagination.render('attendancePagination', st.page, totalPages, function(p){ st.page=p; Router.render_attendance(); }, list.length, st.pageSize);
+  },
+
+  /* ---------- حقوق و دستمزد ---------- */
+  render_payroll(){
+    const st = App.state.payroll;
+    document.getElementById('payMonthSelect').value = st.month;
+    document.getElementById('payYearSelect').value = st.year;
+    document.getElementById('btnRunPayroll').onclick = function(){
+      Loading.show();
+      setTimeout(function(){
+        const active = Store.employees.filter(function(e){ return e.active; });
+        Store.payrollRuns = Store.payrollRuns.filter(function(r){ return !(r.year===st.year && r.month===st.month); });
+        active.forEach(function(e){ Store.payrollRuns.push(PayrollEngine.calcForEmployee(e, st.year, st.month)); });
+        Store.save('payrollRuns');
+        Store.log('محاسبه حقوق '+Jalali.monthNames[st.month-1]+' '+st.year+' برای '+active.length+' پرسنل انجام شد');
+        Loading.hide();
+        Toast.show('محاسبه حقوق با موفقیت انجام شد','success');
+        Router.render_payroll();
+      }, 450);
+    };
+
+    const runs = Store.payrollRuns.filter(function(r){ return r.year===st.year && r.month===st.month; });
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+
+    const totalGross = runs.reduce(function(s,r){ return s+r.grossSalary; },0);
+    const totalNet = runs.reduce(function(s,r){ return s+r.netPay; },0);
+    const totalDeduct = runs.reduce(function(s,r){ return s+r.totalDeductions; },0);
+    document.getElementById('payrollStatRow').innerHTML =
+      '<div class="stat-chip"><div class="v">'+runs.length+' نفر</div><div class="l">تعداد فیش صادرشده</div></div>'+
+      '<div class="stat-chip"><div class="v">'+Utils.fmtMoney(totalGross)+'</div><div class="l">جمع حقوق ناخالص</div></div>'+
+      '<div class="stat-chip"><div class="v text-danger">'+Utils.fmtMoney(totalDeduct)+'</div><div class="l">جمع کسورات</div></div>'+
+      '<div class="stat-chip"><div class="v text-success">'+Utils.fmtMoney(totalNet)+'</div><div class="l">جمع حقوق خالص پرداختی</div></div>';
+
+    const totalPages = Math.max(1, Math.ceil(runs.length/st.pageSize));
+    st.page = Math.min(st.page, totalPages);
+    const items = runs.slice((st.page-1)*st.pageSize, st.page*st.pageSize);
+    document.getElementById('payrollTable').innerHTML =
+      '<thead><tr><th>پرسنل</th><th>ناخالص</th><th>بیمه سهم کارگر</th><th>مالیات</th><th>اقساط/کسورات</th><th>خالص پرداختی</th><th></th></tr></thead><tbody>'+
+      (items.length===0?'<tr><td colspan="7"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-wallet"/></svg><b>هنوز محاسبه‌ای برای این ماه انجام نشده</b><div>دکمه «محاسبه حقوق ماه» را بزنید.</div></div></td></tr>':'')+
+      items.map(function(r){
+        return '<tr><td>'+nameOf(r.employeeId)+'</td><td>'+Utils.fmtMoney(r.grossSalary)+'</td><td>'+Utils.fmtMoney(r.insuranceEmployee)+'</td><td>'+Utils.fmtMoney(r.tax)+'</td><td>'+Utils.fmtMoney(r.loanInstallment + r.monthDeductions)+'</td><td><b>'+Utils.fmtMoney(r.netPay)+'</b></td>'+
+        '<td><div class="row-actions"><button class="act-btn" data-act="slip" data-id="'+r.employeeId+'" data-tip="فیش حقوقی"><svg class="icon icon-sm"><use href="#ic-doc"/></svg></button></div></td></tr>';
+      }).join('') + '</tbody>';
+    document.querySelectorAll('#payrollTable [data-act="slip"]').forEach(function(btn){
+      btn.onclick = function(){ Payslip.open(btn.dataset.id, st.year, st.month); };
+    });
+    Pagination.render('payrollPagination', st.page, totalPages, function(p){ st.page=p; Router.render_payroll(); }, runs.length, st.pageSize);
+  },
+
+  /* ---------- بیمه ---------- */
+  render_insurance(){
+    const jy = +document.getElementById('insYearSelect').value, jm = +document.getElementById('insMonthSelect').value;
+    const runs = Store.payrollRuns.filter(function(r){ return r.year===jy && r.month===jm; });
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+    const totalEmp = runs.reduce(function(s,r){ return s+r.insuranceEmployee; },0);
+    const totalEmr = runs.reduce(function(s,r){ return s+r.insuranceEmployerTotal; },0);
+    document.getElementById('insuranceStatRow').innerHTML =
+      '<div class="stat-chip"><div class="v">'+Utils.fmtMoney(totalEmp)+'</div><div class="l">جمع سهم بیمه کارگر ('+(Store.settings.insuranceEmployeeRate*100).toFixed(0)+'٪)</div></div>'+
+      '<div class="stat-chip"><div class="v">'+Utils.fmtMoney(totalEmr)+'</div><div class="l">جمع سهم بیمه کارفرما ('+((Store.settings.insuranceEmployerRate+Store.settings.unemploymentInsuranceRate)*100).toFixed(0)+'٪)</div></div>'+
+      '<div class="stat-chip"><div class="v">'+Utils.fmtMoney(totalEmp+totalEmr)+'</div><div class="l">جمع کل حق بیمه ارسالی</div></div>';
+    document.getElementById('insuranceTable').innerHTML =
+      '<thead><tr><th>پرسنل</th><th>حقوق مشمول بیمه</th><th>سهم کارگر</th><th>سهم کارفرما</th><th>بیمه بیکاری</th><th>جمع بیمه</th></tr></thead><tbody>'+
+      (runs.length===0?'<tr><td colspan="6"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-shield"/></svg><b>محاسبه‌ای برای این ماه یافت نشد</b><div>ابتدا از بخش «حقوق و دستمزد» محاسبه ماه را اجرا کنید.</div></div></td></tr>':'')+
+      runs.map(function(r){
+        const unemployment = Math.round(r.insuranceBase*Store.settings.unemploymentInsuranceRate);
+        const employerBaseOnly = r.insuranceEmployerTotal - unemployment;
+        return '<tr><td>'+nameOf(r.employeeId)+'</td><td>'+Utils.fmtMoney(r.insuranceBase)+'</td><td>'+Utils.fmtMoney(r.insuranceEmployee)+'</td><td>'+Utils.fmtMoney(employerBaseOnly)+'</td><td>'+Utils.fmtMoney(unemployment)+'</td><td><b>'+Utils.fmtMoney(r.insuranceEmployee+r.insuranceEmployerTotal)+'</b></td></tr>';
+      }).join('') + '</tbody>';
+  },
+
+  /* ---------- مالیات ---------- */
+  render_tax(){
+    const jy = +document.getElementById('taxYearSelect').value, jm = +document.getElementById('taxMonthSelect').value;
+    const runs = Store.payrollRuns.filter(function(r){ return r.year===jy && r.month===jm; });
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+
+    document.getElementById('taxBracketTable').innerHTML =
+      '<thead><tr><th>تا سقف</th><th>نرخ</th></tr></thead><tbody>'+
+      Store.settings.taxBrackets.map(function(b){ return '<tr><td>'+(b.upTo===null?'مازاد':Utils.fmt(b.upTo))+'</td><td>'+b.rate+'٪</td></tr>'; }).join('') + '</tbody>';
+
+    const totalTax = runs.reduce(function(s,r){ return s+r.tax; },0);
+    const totalTaxable = runs.reduce(function(s,r){ return s+r.taxable; },0);
+    document.getElementById('taxStatRow').innerHTML =
+      '<div class="stat-chip"><div class="v">'+Utils.fmtMoney(totalTaxable)+'</div><div class="l">جمع درآمد مشمول مالیات</div></div>'+
+      '<div class="stat-chip"><div class="v text-danger">'+Utils.fmtMoney(totalTax)+'</div><div class="l">جمع مالیات محاسبه‌شده</div></div>'+
+      '<div class="stat-chip"><div class="v">'+Utils.fmtMoney(Store.settings.taxMonthlyExemption)+'</div><div class="l">سقف معافیت ماهانه</div></div>';
+    document.getElementById('taxTable').innerHTML =
+      '<thead><tr><th>پرسنل</th><th>حقوق ناخالص</th><th>معافیت</th><th>درآمد مشمول</th><th>مالیات</th></tr></thead><tbody>'+
+      (runs.length===0?'<tr><td colspan="5"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-percent"/></svg><b>محاسبه‌ای برای این ماه یافت نشد</b></div></td></tr>':'')+
+      runs.map(function(r){ return '<tr><td>'+nameOf(r.employeeId)+'</td><td>'+Utils.fmtMoney(r.grossSalary)+'</td><td>'+Utils.fmtMoney(Store.settings.taxMonthlyExemption)+'</td><td>'+Utils.fmtMoney(r.taxable)+'</td><td><b>'+Utils.fmtMoney(r.tax)+'</b></td></tr>'; }).join('') + '</tbody>';
+  },
+
+  /* ---------- عیدی ---------- */
+  render_eidi(){
+    document.getElementById('btnCalcEidi').onclick = function(){
+      Toast.show('عیدی پرسنل فعال محاسبه شد','success');
+      Store.log('محاسبه عیدی پایان سال انجام شد');
+      Router.render_eidi();
+    };
+    const active = Store.employees.filter(function(e){ return e.active; });
+    document.getElementById('eidiTable').innerHTML =
+      '<thead><tr><th>کد پرسنلی</th><th>نام</th><th>مبلغ عیدی</th><th></th></tr></thead><tbody>'+
+      (active.map(function(e){
+        const amount = PayrollEngine.eidiFor(e);
+        return '<tr><td>'+e.code+'</td><td>'+e.firstName+' '+e.lastName+'</td><td><b>'+Utils.fmtMoney(amount)+'</b></td>'+
+        '<td><button class="btn btn-sm btn-outline" onclick="window.print()"><svg class="icon icon-sm"><use href="#ic-print"/></svg> چاپ فیش</button></td></tr>';
+      }).join('') || '<tr><td colspan="4"><div class="empty-state">پرسنل فعالی یافت نشد</div></td></tr>') + '</tbody>';
+  },
+
+  /* ---------- سنوات ---------- */
+  render_sanavat(){
+    document.getElementById('btnCalcSanavat').onclick = function(){ Store.log('محاسبه سنوات انجام شد'); Toast.show('سنوات محاسبه شد','success'); Router.render_sanavat(); };
+    const active = Store.employees.filter(function(e){ return e.active; });
+    document.getElementById('sanavatTable').innerHTML =
+      '<thead><tr><th>کد پرسنلی</th><th>نام</th><th>تاریخ استخدام</th><th>سابقه کار (سال)</th><th>مبلغ سنوات</th></tr></thead><tbody>'+
+      (active.map(function(e){
+        const r = PayrollEngine.sanavatFor(e);
+        return '<tr><td>'+e.code+'</td><td>'+e.firstName+' '+e.lastName+'</td><td>'+e.hireDate+'</td><td>'+r.years.toFixed(1)+'</td><td><b>'+Utils.fmtMoney(r.amount)+'</b></td></tr>';
+      }).join('') || '<tr><td colspan="5"><div class="empty-state">پرسنل فعالی یافت نشد</div></td></tr>') + '</tbody>';
+  },
+
+  /* ---------- مرخصی ---------- */
+  render_leave(){
+    const active = Store.employees.filter(function(e){ return e.active; });
+    document.getElementById('leaveTable').innerHTML =
+      '<thead><tr><th>کد پرسنلی</th><th>نام</th><th>مجموع مرخصی استحقاقی مصرف‌شده</th><th>مجموع مرخصی بدون حقوق</th><th>مانده تقریبی سالانه</th></tr></thead><tbody>'+
+      (active.map(function(e){
+        const used = Store.attendance.filter(function(a){ return a.employeeId===e.id; }).reduce(function(s,a){ return s+Utils.toNum(a.annualLeaveDays); },0);
+        const unpaid = Store.attendance.filter(function(a){ return a.employeeId===e.id; }).reduce(function(s,a){ return s+Utils.toNum(a.unpaidLeaveDays); },0);
+        const remaining = Math.max(0, 26 - used);
+        return '<tr><td>'+e.code+'</td><td>'+e.firstName+' '+e.lastName+'</td><td>'+used+' روز</td><td>'+unpaid+' روز</td><td><span class="tag '+(remaining>5?'green':'red')+'">'+remaining+' روز</span></td></tr>';
+      }).join('') || '<tr><td colspan="5"><div class="empty-state">پرسنل فعالی یافت نشد</div></td></tr>') + '</tbody>';
+  },
+
+  /* ---------- ماموریت ---------- */
+  render_mission(){
+    document.getElementById('btnNewMission').onclick = function(){ Forms.openMissionForm(); };
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+    document.getElementById('missionTable').innerHTML =
+      '<thead><tr><th>پرسنل</th><th>مقصد</th><th>از تاریخ</th><th>تا تاریخ</th><th>تعداد روز</th><th>مبلغ فوق‌العاده</th><th></th></tr></thead><tbody>'+
+      (Store.missions.map(function(m){
+        return '<tr data-id="'+m.id+'"><td>'+nameOf(m.employeeId)+'</td><td>'+m.destination+'</td><td>'+m.fromDate+'</td><td>'+m.toDate+'</td><td>'+m.days+'</td><td>'+Utils.fmtMoney(m.days*Store.settings.missionDailyAmount)+'</td>'+
+        '<td><div class="row-actions"><button class="act-btn danger" data-act="del" data-tip="حذف"><svg class="icon icon-sm"><use href="#ic-trash"/></svg></button></div></td></tr>';
+      }).join('') || '<tr><td colspan="7"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-plane"/></svg><b>مأموریتی ثبت نشده</b></div></td></tr>') + '</tbody>';
+    document.querySelectorAll('#missionTable [data-act="del"]').forEach(function(btn){
+      btn.onclick = function(){ const id = btn.closest('tr').dataset.id; Store.missions = Store.missions.filter(function(x){ return x.id!==id; }); Store.save('missions'); Router.render_mission(); };
+    });
+  },
+
+  /* ---------- وام ---------- */
+  render_loans(){
+    document.getElementById('btnNewLoan').onclick = function(){ Forms.openLoanForm(); };
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+    document.getElementById('loanTable').innerHTML =
+      '<thead><tr><th>پرسنل</th><th>مبلغ وام</th><th>تعداد اقساط</th><th>مبلغ هر قسط</th><th>تاریخ شروع</th><th></th></tr></thead><tbody>'+
+      (Store.loans.map(function(l){
+        return '<tr data-id="'+l.id+'"><td>'+nameOf(l.employeeId)+'</td><td>'+Utils.fmtMoney(l.amount)+'</td><td>'+l.installmentsCount+'</td><td>'+Utils.fmtMoney(l.installmentAmount)+'</td><td>'+l.startDate+'</td>'+
+        '<td><div class="row-actions"><button class="act-btn danger" data-act="del" data-tip="حذف"><svg class="icon icon-sm"><use href="#ic-trash"/></svg></button></div></td></tr>';
+      }).join('') || '<tr><td colspan="6"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-bank"/></svg><b>وامی ثبت نشده</b></div></td></tr>') + '</tbody>';
+    document.querySelectorAll('#loanTable [data-act="del"]').forEach(function(btn){
+      btn.onclick = function(){ const id = btn.closest('tr').dataset.id; Store.loans = Store.loans.filter(function(x){ return x.id!==id; }); Store.save('loans'); Router.render_loans(); };
+    });
+  },
+
+  /* ---------- کسورات ---------- */
+  render_deductions(){
+    document.getElementById('btnNewDeduction').onclick = function(){ Forms.openDeductionForm(); };
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+    document.getElementById('deductionTable').innerHTML =
+      '<thead><tr><th>پرسنل</th><th>عنوان</th><th>ماه/سال</th><th>مبلغ</th><th></th></tr></thead><tbody>'+
+      (Store.deductions.map(function(d){
+        return '<tr data-id="'+d.id+'"><td>'+nameOf(d.employeeId)+'</td><td>'+d.title+'</td><td>'+Jalali.monthNames[d.month-1]+' '+d.year+'</td><td>'+Utils.fmtMoney(d.amount)+'</td>'+
+        '<td><div class="row-actions"><button class="act-btn danger" data-act="del" data-tip="حذف"><svg class="icon icon-sm"><use href="#ic-trash"/></svg></button></div></td></tr>';
+      }).join('') || '<tr><td colspan="5"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-minus"/></svg><b>کسری ثبت نشده</b></div></td></tr>') + '</tbody>';
+    document.querySelectorAll('#deductionTable [data-act="del"]').forEach(function(btn){
+      btn.onclick = function(){ const id = btn.closest('tr').dataset.id; Store.deductions = Store.deductions.filter(function(x){ return x.id!==id; }); Store.save('deductions'); Router.render_deductions(); };
+    });
+  },
+
+  /* ---------- مزایا ---------- */
+  render_benefits(){
+    document.getElementById('btnNewBenefit').onclick = function(){ Forms.openBenefitForm(); };
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+    document.getElementById('benefitTable').innerHTML =
+      '<thead><tr><th>پرسنل</th><th>عنوان</th><th>ماه/سال</th><th>مبلغ</th><th></th></tr></thead><tbody>'+
+      (Store.benefits.map(function(b){
+        return '<tr data-id="'+b.id+'"><td>'+nameOf(b.employeeId)+'</td><td>'+b.title+'</td><td>'+Jalali.monthNames[b.month-1]+' '+b.year+'</td><td>'+Utils.fmtMoney(b.amount)+'</td>'+
+        '<td><div class="row-actions"><button class="act-btn danger" data-act="del" data-tip="حذف"><svg class="icon icon-sm"><use href="#ic-trash"/></svg></button></div></td></tr>';
+      }).join('') || '<tr><td colspan="5"><div class="empty-state"><svg class="icon icon-lg"><use href="#ic-plus"/></svg><b>مزایایی ثبت نشده</b></div></td></tr>') + '</tbody>';
+    document.querySelectorAll('#benefitTable [data-act="del"]').forEach(function(btn){
+      btn.onclick = function(){ const id = btn.closest('tr').dataset.id; Store.benefits = Store.benefits.filter(function(x){ return x.id!==id; }); Store.save('benefits'); Router.render_benefits(); };
+    });
+  },
+
+  /* ---------- گزارشات ---------- */
+  render_reports(){
+    const tabsDef = [
+      {id:'payroll', label:'ریز حقوق ماهانه'}, {id:'insurance', label:'لیست بیمه'}, {id:'tax', label:'لیست مالیات'},
+      {id:'loans', label:'لیست وام‌ها'}, {id:'personnel', label:'گزارش پرسنل'}, {id:'overtime', label:'گزارش اضافه‌کاری'},
+    ];
+    const st = App.state.report;
+    document.getElementById('reportTabs').innerHTML = tabsDef.map(function(t){ return '<div class="tab '+(st.tab===t.id?'active':'')+'" data-tab="'+t.id+'">'+t.label+'</div>'; }).join('');
+    document.querySelectorAll('#reportTabs .tab').forEach(function(tb){ tb.onclick = function(){ st.tab = tb.dataset.tab; Router.render_reports(); }; });
+    document.getElementById('repMonthSelect').value = st.month;
+    document.getElementById('repYearSelect').value = st.year;
+    document.getElementById('btnPrintReport').onclick = function(){ window.print(); };
+    document.getElementById('btnExportReport').onclick = function(){ Router._exportReportCSV(); };
+
+    const nameOf = function(id){ const e = Store.employees.find(function(x){ return x.id===id; }); return e? (e.firstName+' '+e.lastName) : '—'; };
+    const table = document.getElementById('reportTable');
+    if(st.tab==='payroll'){
+      const runs = Store.payrollRuns.filter(function(r){ return r.year===st.year && r.month===st.month; });
+      table.innerHTML = '<thead><tr><th>پرسنل</th><th>ناخالص</th><th>بیمه</th><th>مالیات</th><th>سایر کسورات</th><th>خالص</th></tr></thead><tbody>'+
+      (runs.map(function(r){ return '<tr><td>'+nameOf(r.employeeId)+'</td><td>'+Utils.fmtMoney(r.grossSalary)+'</td><td>'+Utils.fmtMoney(r.insuranceEmployee)+'</td><td>'+Utils.fmtMoney(r.tax)+'</td><td>'+Utils.fmtMoney(r.loanInstallment+r.monthDeductions)+'</td><td><b>'+Utils.fmtMoney(r.netPay)+'</b></td></tr>'; }).join('') || '<tr><td colspan="6"><div class="empty-state">داده‌ای یافت نشد</div></td></tr>') + '</tbody>';
+    } else if(st.tab==='insurance'){
+      const runs = Store.payrollRuns.filter(function(r){ return r.year===st.year && r.month===st.month; });
+      table.innerHTML = '<thead><tr><th>پرسنل</th><th>حقوق مشمول بیمه</th><th>سهم کارگر</th><th>سهم کارفرما</th></tr></thead><tbody>'+
+      (runs.map(function(r){ return '<tr><td>'+nameOf(r.employeeId)+'</td><td>'+Utils.fmtMoney(r.insuranceBase)+'</td><td>'+Utils.fmtMoney(r.insuranceEmployee)+'</td><td>'+Utils.fmtMoney(r.insuranceEmployerTotal)+'</td></tr>'; }).join('') || '<tr><td colspan="4"><div class="empty-state">داده‌ای یافت نشد</div></td></tr>') + '</tbody>';
+    } else if(st.tab==='tax'){
+      const runs = Store.payrollRuns.filter(function(r){ return r.year===st.year && r.month===st.month; });
+      table.innerHTML = '<thead><tr><th>پرسنل</th><th>درآمد مشمول</th><th>مالیات</th></tr></thead><tbody>'+
+      (runs.map(function(r){ return '<tr><td>'+nameOf(r.employeeId)+'</td><td>'+Utils.fmtMoney(r.taxable)+'</td><td>'+Utils.fmtMoney(r.tax)+'</td></tr>'; }).join('') || '<tr><td colspan="3"><div class="empty-state">داده‌ای یافت نشد</div></td></tr>') + '</tbody>';
+    } else if(st.tab==='loans'){
+      table.innerHTML = '<thead><tr><th>پرسنل</th><th>مبلغ وام</th><th>اقساط</th><th>مبلغ قسط</th></tr></thead><tbody>'+
+      (Store.loans.map(function(l){ return '<tr><td>'+nameOf(l.employeeId)+'</td><td>'+Utils.fmtMoney(l.amount)+'</td><td>'+l.installmentsCount+'</td><td>'+Utils.fmtMoney(l.installmentAmount)+'</td></tr>'; }).join('') || '<tr><td colspan="4"><div class="empty-state">داده‌ای یافت نشد</div></td></tr>') + '</tbody>';
+    } else if(st.tab==='personnel'){
+      table.innerHTML = '<thead><tr><th>کد</th><th>نام</th><th>واحد</th><th>سمت</th><th>وضعیت</th></tr></thead><tbody>'+
+      Store.employees.map(function(e){ return '<tr><td>'+e.code+'</td><td>'+e.firstName+' '+e.lastName+'</td><td>'+e.unit+'</td><td>'+e.position+'</td><td>'+(e.active?'فعال':'غیرفعال')+'</td></tr>'; }).join('') + '</tbody>';
+    } else if(st.tab==='overtime'){
+      const list = Store.attendance.filter(function(a){ return a.year===st.year && a.month===st.month; });
+      table.innerHTML = '<thead><tr><th>پرسنل</th><th>اضافه‌کاری(س)</th><th>شب‌کاری(س)</th><th>جمعه‌کاری(س)</th><th>تعطیل‌کاری(س)</th></tr></thead><tbody>'+
+      (list.map(function(a){ return '<tr><td>'+nameOf(a.employeeId)+'</td><td>'+a.overtimeHours+'</td><td>'+a.nightHours+'</td><td>'+a.fridayHours+'</td><td>'+a.holidayHours+'</td></tr>'; }).join('') || '<tr><td colspan="5"><div class="empty-state">داده‌ای یافت نشد</div></td></tr>') + '</tbody>';
+    }
+  },
+  _exportReportCSV(){
+    const st = App.state.report;
+    const table = document.getElementById('reportTable');
+    const rows = Array.from(table.querySelectorAll('tbody tr')).map(function(tr){ return Array.from(tr.children).map(function(td){ return td.textContent.trim(); }); });
+    const headers = Array.from(table.querySelectorAll('thead th')).map(function(th){ return th.textContent.trim(); });
+    if(rows.length===0 || (rows[0].length!==headers.length)){ Toast.show('داده‌ای برای خروجی وجود ندارد','warn'); return; }
+    const csvRows = rows.map(function(r){ const o={}; headers.forEach(function(h,i){ o[h]=r[i]; }); return o; });
+    Utils.download('گزارش_'+st.tab+'_'+st.year+'_'+st.month+'.csv', Utils.toCSV(csvRows, headers), 'text/csv');
+    Toast.show('فایل CSV دانلود شد','success');
+  },
+
+  /* ---------- تنظیمات ---------- */
+  render_settings(){
+    document.querySelectorAll('#settingsTabs .tab').forEach(function(tb){
+      tb.onclick = function(){ document.querySelectorAll('#settingsTabs .tab').forEach(function(t){ t.classList.remove('active'); }); tb.classList.add('active'); Settings.renderPanel(tb.dataset.tab); };
+    });
+    Settings.renderPanel('general');
+  },
+
+  /* ---------- پشتیبان‌گیری ---------- */
+  render_backup(){
+    document.getElementById('btnExportJson').onclick = function(){
+      const data = {};
+      Store.keys.forEach(function(k){ data[k]=Store[k]; });
+      Utils.download('payroll_backup_'+Jalali.todayStr().replace(/\//g,'-')+'.json', JSON.stringify(data,null,2));
+      Toast.show('فایل پشتیبان دانلود شد','success');
+    };
+    document.getElementById('btnImportJson').onclick = function(){ document.getElementById('importFileInput').click(); };
+    document.getElementById('importFileInput').onchange = function(e){
+      const file = e.target.files[0]; if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(){
+        try{
+          const data = JSON.parse(reader.result);
+          Modal.confirm({title:'بازیابی اطلاعات', message:'اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین می‌شود. ادامه می‌دهید؟', danger:true, onConfirm:function(){
+            Store.keys.forEach(function(k){ if(data[k]!==undefined) Store[k]=data[k]; });
+            Store.settings = Object.assign({}, DEFAULT_SETTINGS, Store.settings);
+            Store.saveAll();
+            Toast.show('اطلاعات با موفقیت بازیابی شد','success');
+            location.reload();
+          }});
+        }catch(err){ Toast.show('فایل انتخاب‌شده معتبر نیست','error'); }
+      };
+      reader.readAsText(file);
+    };
+    document.getElementById('btnResetAll').onclick = function(){
+      Modal.confirm({title:'پاک‌سازی کامل', message:'تمام اطلاعات ذخیره‌شده حذف خواهد شد. این عملیات غیرقابل بازگشت است. ادامه می‌دهید؟', danger:true, onConfirm:function(){
+        Store.keys.forEach(function(k){ localStorage.removeItem(Store.NS+k); });
+        Toast.show('اطلاعات پاک شد','success');
+        setTimeout(function(){ location.reload(); }, 700);
+      }});
+    };
+    const kb = Store.storageSizeKB();
+    document.getElementById('storageBar').style.width = Math.min(100,(kb/5000)*100)+'%';
+    document.getElementById('storageInfo').textContent = 'حجم اطلاعات ذخیره‌شده: '+kb+' کیلوبایت از ظرفیت مرورگر';
+  },
+};
+
+/* ---------------------------------------------------------------------------------------
+   9) صفحه‌بندی مشترک
+--------------------------------------------------------------------------------------- */
+const Pagination = {
+  render(elId, page, totalPages, onChange, totalItems, pageSize){
+    const el = document.getElementById(elId);
+    let pagesHtml = '';
+    const maxShow = 5;
+    let start = Math.max(1, page-2), end = Math.min(totalPages, start+maxShow-1);
+    start = Math.max(1, end-maxShow+1);
+    for(let p=start;p<=end;p++) pagesHtml += '<button class="page-btn '+(p===page?'active':'')+'" data-p="'+p+'">'+p+'</button>';
+    el.innerHTML =
+      '<span>نمایش '+(totalItems===0?0:((page-1)*pageSize+1))+' تا '+Math.min(page*pageSize,totalItems)+' از '+totalItems+' مورد</span>'+
+      '<div class="pages">'+
+        '<button class="page-btn" data-p="'+Math.max(1,page-1)+'">‹</button>'+
+        pagesHtml+
+        '<button class="page-btn" data-p="'+Math.min(totalPages,page+1)+'">›</button>'+
+      '</div>';
+    el.querySelectorAll('.page-btn').forEach(function(b){ b.onclick = function(){ onChange(+b.dataset.p); }; });
+  }
+};
+
+/* ---------------------------------------------------------------------------------------
+   10) نمودارها (رسم مستقیم روی Canvas - بدون کتابخانه خارجی)
+--------------------------------------------------------------------------------------- */
+function cssv(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#0E4B4F'; }
+
+const Charts = {
+  bar(canvas, labels, values){
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio||1;
+    const w = canvas.clientWidth||500, h = 220;
+    canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    const max = Math.max(1, Math.max.apply(null, values));
+    const padL=36, padB=26, padT=14, chartW = w-padL-14, chartH = h-padB-padT;
+    const barW = chartW/values.length*0.55;
+    const gap = chartW/values.length;
+    ctx.strokeStyle = cssv('--border'); ctx.lineWidth=1;
+    for(let i=0;i<=4;i++){
+      const y = padT + chartH - (chartH/4)*i;
+      ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(w-10,y); ctx.stroke();
+      ctx.fillStyle = cssv('--text-faint'); ctx.font='10px sans-serif'; ctx.textAlign='left';
+      ctx.fillText(Math.round(max/4*i), 2, y+3);
+    }
+    values.forEach(function(v,i){
+      const bh = (v/max)*chartH;
+      const x = padL + gap*i + (gap-barW)/2;
+      const y = padT + chartH - bh;
+      const grad = ctx.createLinearGradient(0,y,0,y+bh);
+      grad.addColorStop(0, cssv('--accent')); grad.addColorStop(1, cssv('--primary'));
+      ctx.fillStyle = grad;
+      roundRect(ctx, x, y, barW, bh, 5); ctx.fill();
+      ctx.fillStyle = cssv('--text-dim'); ctx.font='10.5px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(labels[i], x+barW/2, h-8);
+    });
+  },
+  pie(canvas, data){
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio||1;
+    const w = canvas.clientWidth||500, h = 220;
+    canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    const total = data.reduce(function(s,d){ return s+d.value; },0) || 1;
+    const cx = 78, cy = h/2, r = 62;
+    let start = -Math.PI/2;
+    data.forEach(function(d){
+      const angle = (d.value/total)*Math.PI*2;
+      ctx.beginPath(); ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,r,start,start+angle); ctx.closePath();
+      ctx.fillStyle = d.color; ctx.fill();
+      start += angle;
+    });
+    ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.55,0,Math.PI*2); ctx.fill();
+    ctx.globalCompositeOperation='source-over';
+    let ly = 30;
+    data.forEach(function(d){
+      ctx.fillStyle = d.color; ctx.fillRect(180, ly-9, 10,10);
+      ctx.fillStyle = cssv('--text'); ctx.font='11px sans-serif'; ctx.textAlign='left';
+      const pct = total? ((d.value/total)*100).toFixed(0):0;
+      ctx.fillText(d.label+' ('+pct+'٪)', 195, ly);
+      ly += 22;
+    });
+  }
+};
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+/* ---------------------------------------------------------------------------------------
+   11) فرم‌ها (Modal Forms) برای پرسنل / احکام / کارکرد / وام / کسورات / مزایا / ماموریت
+--------------------------------------------------------------------------------------- */
+const Forms = {
+  openPersonnelForm(emp){
+    const isEdit = !!emp;
+    emp = emp || {code:'P'+Math.floor(1000+Math.random()*9000), active:true, childrenCount:0};
+    const body =
+      '<div class="form-grid">'+
+        field('کد پرسنلی','code',emp.code,'text',true)+
+        field('نام','firstName',emp.firstName,'text',true)+
+        field('نام خانوادگی','lastName',emp.lastName,'text',true)+
+        field('کد ملی','nationalId',emp.nationalId,'text',true)+
+        field('شماره شناسنامه','birthCertNo',emp.birthCertNo)+
+        field('تاریخ تولد (شمسی)','birthDate',emp.birthDate,'text',false,'مثال: 1370/05/12')+
+        field('تاریخ استخدام (شمسی)','hireDate',emp.hireDate,'text',true,'مثال: 1400/01/01')+
+        selectField('نوع قرارداد','contractType',emp.contractType,['دائم','موقت','پاره‌وقت','پروژه‌ای'])+
+        field('سمت','position',emp.position)+
+        field('واحد','unit',emp.unit)+
+        field('مدرک تحصیلی','education',emp.education)+
+        field('شماره بیمه','insuranceNo',emp.insuranceNo)+
+        field('شماره حساب','accountNo',emp.accountNo)+
+        field('شماره کارت','cardNo',emp.cardNo,'text',false)+
+        field('بانک','bank',emp.bank)+
+        field('شماره شبا','shebaNo',emp.shebaNo,'text',false,'بدون IR یا با IR')+
+        field('شماره موبایل','mobile',emp.mobile,'text',true)+
+        selectField('وضعیت تأهل','maritalStatus',emp.maritalStatus,['مجرد','متاهل'])+
+        field('تعداد فرزند','childrenCount',emp.childrenCount,'number')+
+        selectField('وضعیت','active',emp.active?'فعال':'غیرفعال',['فعال','غیرفعال'])+
+        '<div class="field field-full"><label>آدرس</label><textarea class="input" id="f_address" rows="2">'+Utils.escapeHtml(emp.address||'')+'</textarea></div>'+
+        '<div class="field"><label>عکس پرسنل</label><input type="file" class="input" id="f_photo" accept="image/*"></div>'+
+      '</div>';
+    Modal.open({
+      title: isEdit?'ویرایش پرسنل':'ثبت پرسنل جدید', size:'modal-lg', bodyHtml: body,
+      footHtml: '<button class="btn btn-ghost" onclick="Modal.close()">انصراف</button><button class="btn btn-primary" id="saveEmpBtn">ذخیره</button>'
+    });
+    let photoData = emp.photo || '';
+    document.getElementById('f_photo').onchange = function(e){
+      const file = e.target.files[0]; if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(){ photoData = reader.result; };
+      reader.readAsDataURL(file);
+    };
+    document.getElementById('saveEmpBtn').onclick = function(){
+      const val = function(id){ return document.getElementById('f_'+id).value.trim(); };
+      const errors = [];
+      if(!val('firstName')) errors.push('firstName');
+      if(!val('lastName')) errors.push('lastName');
+      if(!Utils.validateNationalId(val('nationalId'))) errors.push('nationalId');
+      if(!Utils.validateMobile(val('mobile'))) errors.push('mobile');
+      if(val('cardNo') && !Utils.validateCard(val('cardNo'))) errors.push('cardNo');
+      if(val('shebaNo') && !Utils.validateSheba(val('shebaNo'))) errors.push('shebaNo');
+      clearFieldErrors();
+      if(errors.length){ errors.forEach(markFieldError); Toast.show('لطفاً خطاهای فرم را برطرف کنید','error'); return; }
+
+      const record = {
+        id: emp.id || Utils.uid('emp'),
+        code: val('code'), firstName: val('firstName'), lastName: val('lastName'), nationalId: val('nationalId'),
+        birthCertNo: val('birthCertNo'), birthDate: val('birthDate'), hireDate: val('hireDate'),
+        contractType: val('contractType'), position: val('position'), unit: val('unit'), education: val('education'),
+        insuranceNo: val('insuranceNo'), accountNo: val('accountNo'), cardNo: val('cardNo'), bank: val('bank'),
+        shebaNo: val('shebaNo'), mobile: val('mobile'), address: document.getElementById('f_address').value.trim(),
+        maritalStatus: val('maritalStatus'), childrenCount: Utils.toNum(val('childrenCount')),
+        active: val('active')==='فعال', photo: photoData
+      };
+      if(isEdit){ Store.employees = Store.employees.map(function(e){ return e.id===emp.id?record:e; }); Store.log('ویرایش اطلاعات پرسنل '+record.firstName+' '+record.lastName); }
+      else { Store.employees.push(record); Store.log('ثبت پرسنل جدید: '+record.firstName+' '+record.lastName); }
+      Store.save('employees');
+      Toast.show('اطلاعات پرسنل ذخیره شد','success');
+      Modal.close();
+      Router.render_personnel();
+    };
+  },
+
+  viewPersonnel(emp){
+    Modal.open({
+      title: 'مشخصات '+emp.firstName+' '+emp.lastName, size:'modal-lg',
+      bodyHtml:
+        '<div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">'+
+          '<div class="mini-avatar" style="width:64px;height:64px;font-size:18px;border-radius:16px">'+(emp.photo?'<img src="'+emp.photo+'">':(emp.firstName[0]||'')+(emp.lastName[0]||''))+'</div>'+
+          '<div><b style="font-size:16px">'+emp.firstName+' '+emp.lastName+'</b><div class="muted">'+(emp.position||'')+' · '+(emp.unit||'')+'</div></div>'+
+        '</div>'+
+        '<div class="form-grid small">'+
+          info('کد پرسنلی', emp.code)+info('کد ملی', emp.nationalId)+info('تاریخ تولد', emp.birthDate)+
+          info('تاریخ استخدام', emp.hireDate)+info('نوع قرارداد', emp.contractType)+info('مدرک تحصیلی', emp.education)+
+          info('شماره بیمه', emp.insuranceNo)+info('بانک', emp.bank)+info('شماره کارت', emp.cardNo)+
+          info('شماره شبا', emp.shebaNo)+info('موبایل', emp.mobile)+info('وضعیت تأهل', emp.maritalStatus)+
+          info('تعداد فرزند', emp.childrenCount)+info('وضعیت', emp.active?'فعال':'غیرفعال')+
+        '</div>',
+      footHtml: '<button class="btn btn-ghost" onclick="Modal.close()">بستن</button>'
+    });
+  },
+
+  openDecreeForm(dec){
+    const isEdit = !!dec;
+    dec = dec || {decreeNo:'D-'+Math.floor(2000+Math.random()*9000)};
+    const empOptions = Store.employees.map(function(e){ return '<option value="'+e.id+'" '+(dec.employeeId===e.id?'selected':'')+'>'+e.code+' - '+e.firstName+' '+e.lastName+'</option>'; }).join('');
+    const items = [
+      ['baseSalary','پایه حقوق'],['housing','حق مسکن'],['foodVoucher','بن کارگری'],['childAllowance','حق اولاد'],
+      ['marriageAllowance','حق تأهل'],['jobAllowance','فوق‌العاده شغل'],['attractionAllowance','فوق‌العاده جذب'],
+      ['hardshipAllowance','سختی کار'],['responsibilityAllowance','حق مسئولیت'],['supervisionAllowance','حق سرپرستی'],
+      ['managementAllowance','حق مدیریت'],['climateAllowance','بدی آب و هوا'],['shiftWorkAllowance','نوبت کاری'],
+      ['shiftAllowance','حق شیفت'],['clothingAllowance','حق لباس'],['transportAllowance','حق ایاب و ذهاب'],
+      ['foodAllowance','حق غذا'],['otherBenefits','سایر مزایا']
+    ];
+    const body =
+      '<div class="form-grid">'+
+        '<div class="field"><label>پرسنل <span class="req">*</span></label><select class="select" id="f_employeeId">'+empOptions+'</select></div>'+
+        field('شماره حکم','decreeNo',dec.decreeNo,'text',true)+
+        field('تاریخ اجرا (شمسی)','effectiveDate',dec.effectiveDate,'text',true,'مثال: 1404/01/01')+
+      '</div><div class="divider"></div><div class="form-grid">'+
+        items.map(function(it){ return field(it[1],it[0],dec[it[0]]!=null?dec[it[0]]:0,'number'); }).join('')+
+      '</div>';
+    Modal.open({
+      title: isEdit?'ویرایش حکم حقوقی':'ثبت حکم حقوقی جدید', size:'modal-lg', bodyHtml: body,
+      footHtml: '<button class="btn btn-ghost" onclick="Modal.close()">انصراف</button><button class="btn btn-primary" id="saveDecBtn">ذخیره حکم</button>'
+    });
+    document.getElementById('saveDecBtn').onclick = function(){
+      const empId = document.getElementById('f_employeeId').value;
+      if(!empId){ Toast.show('پرسنل را انتخاب کنید','error'); return; }
+      const record = { id: dec.id || Utils.uid('dec'), employeeId: empId,
+        decreeNo: document.getElementById('f_decreeNo').value.trim(),
+        effectiveDate: document.getElementById('f_effectiveDate').value.trim() };
+      items.forEach(function(it){ record[it[0]] = Utils.toNum(document.getElementById('f_'+it[0]).value); });
+      if(isEdit){ Store.decrees = Store.decrees.map(function(d){ return d.id===dec.id?record:d; }); }
+      else Store.decrees.push(record);
+      Store.save('decrees'); Store.log('ثبت/ویرایش حکم حقوقی انجام شد');
+      Toast.show('حکم حقوقی ذخیره شد','success'); Modal.close(); Router.render_decrees();
+    };
+  },
+
+  openAttendanceForm(rec, defaultYear, defaultMonth){
+    const isEdit = !!rec;
+    rec = rec || {year:defaultYear, month:defaultMonth, workDays:30, absenceDays:0, annualLeaveDays:0, unpaidLeaveDays:0,
+      overtimeHours:0, nightHours:0, fridayHours:0, holidayHours:0, delayHours:0, earlyLeaveHours:0, missionDays:0, missionHours:0, shiftCount:0};
+    const empOptions = Store.employees.map(function(e){ return '<option value="'+e.id+'" '+(rec.employeeId===e.id?'selected':'')+'>'+e.code+' - '+e.firstName+' '+e.lastName+'</option>'; }).join('');
+    const fields = [
+      ['workDays','تعداد روز کارکرد'],['absenceDays','روز غیبت'],['annualLeaveDays','مرخصی استحقاقی'],['unpaidLeaveDays','مرخصی بدون حقوق'],
+      ['overtimeHours','ساعت اضافه‌کاری'],['nightHours','ساعت شب‌کاری'],['fridayHours','ساعت جمعه‌کاری'],['holidayHours','ساعت تعطیل‌کاری'],
+      ['delayHours','ساعت تأخیر'],['earlyLeaveHours','ساعت تعجیل'],['missionDays','روز مأموریت'],['missionHours','ساعت مأموریت'],['shiftCount','تعداد شیفت']
+    ];
+    const body =
+      '<div class="form-grid">'+
+        '<div class="field"><label>پرسنل <span class="req">*</span></label><select class="select" id="f_employeeId" '+(isEdit?'disabled':'')+'>'+empOptions+'</select></div>'+
+        field('ماه (عدد)','month',rec.month,'number',true)+
+        field('سال','year',rec.year,'number',true)+
+      '</div><div class="divider"></div><div class="form-grid">'+fields.map(function(f){ return field(f[1],f[0],rec[f[0]],'number'); }).join('')+'</div>';
+    Modal.open({
+      title: isEdit?'ویرایش کارکرد ماهانه':'ثبت کارکرد ماهانه', size:'modal-lg', bodyHtml: body,
+      footHtml: '<button class="btn btn-ghost" onclick="Modal.close()">انصراف</button><button class="btn btn-primary" id="saveAttBtn">ذخیره</button>'
+    });
+    document.getElementById('saveAttBtn').onclick = function(){
+      const empId = document.getElementById('f_employeeId').value;
+      if(!empId){ Toast.show('پرسنل را انتخاب کنید','error'); return; }
+      const record = { id: rec.id || Utils.uid('att'), employeeId: empId,
+        month: Utils.toNum(document.getElementById('f_month').value), year: Utils.toNum(document.getElementById('f_year').value) };
+      fields.forEach(function(f){ record[f[0]] = Utils.toNum(document.getElementById('f_'+f[0]).value); });
+      const exists = Store.attendance.find(function(a){ return a.employeeId===empId && a.year===record.year && a.month===record.month && a.id!==record.id; });
+      if(exists){ Toast.show('کارکرد این پرسنل برای این ماه قبلاً ثبت شده است','error'); return; }
+      if(isEdit){ Store.attendance = Store.attendance.map(function(a){ return a.id===rec.id?record:a; }); }
+      else Store.attendance.push(record);
+      Store.save('attendance'); Store.log('ثبت/ویرایش کارکرد ماهانه انجام شد');
+      Toast.show('کارکرد ذخیره شد','success'); Modal.close(); Router.render_attendance();
+    };
+  },
+
+  openLoanForm(){
+    const empOptions = Store.employees.map(function(e){ return '<option value="'+e.id+'">'+e.code+' - '+e.firstName+' '+e.lastName+'</option>'; }).join('');
+    Modal.open({
+      title:'ثبت وام جدید', bodyHtml:
+      '<div class="form-grid">'+
+        '<div class="field"><label>پرسنل <span class="req">*</span></label><select class="select" id="f_employeeId">'+empOptions+'</select></div>'+
+        field('مبلغ وام','amount',0,'number',true)+
+        field('تعداد اقساط','installmentsCount',12,'number',true)+
+        field('مبلغ هر قسط','installmentAmount',0,'number',true)+
+        field('تاریخ شروع (شمسی)','startDate',Jalali.todayStr(),'text',true)+
+      '</div>',
+      footHtml:'<button class="btn btn-ghost" onclick="Modal.close()">انصراف</button><button class="btn btn-primary" id="saveLoanBtn">ذخیره</button>'
+    });
+    document.getElementById('saveLoanBtn').onclick = function(){
+      const empId = document.getElementById('f_employeeId').value;
+      const record = { id: Utils.uid('loan'), employeeId: empId,
+        amount: Utils.toNum(document.getElementById('f_amount').value),
+        installmentsCount: Utils.toNum(document.getElementById('f_installmentsCount').value),
+        installmentAmount: Utils.toNum(document.getElementById('f_installmentAmount').value),
+        startDate: document.getElementById('f_startDate').value.trim() };
+      Store.loans.push(record); Store.save('loans'); Store.log('ثبت وام جدید انجام شد');
+      Toast.show('وام ثبت شد','success'); Modal.close(); Router.render_loans();
+    };
+  },
+
+  openDeductionForm(){
+    const empOptions = Store.employees.map(function(e){ return '<option value="'+e.id+'">'+e.code+' - '+e.firstName+' '+e.lastName+'</option>'; }).join('');
+    const t = Jalali.today(); const jy = t[0], jm = t[1];
+    Modal.open({
+      title:'ثبت کسر جدید', bodyHtml:
+      '<div class="form-grid">'+
+        '<div class="field"><label>پرسنل <span class="req">*</span></label><select class="select" id="f_employeeId">'+empOptions+'</select></div>'+
+        field('عنوان کسر','title','','text',true)+
+        field('مبلغ','amount',0,'number',true)+
+        field('ماه','month',jm,'number',true)+
+        field('سال','year',jy,'number',true)+
+      '</div>',
+      footHtml:'<button class="btn btn-ghost" onclick="Modal.close()">انصراف</button><button class="btn btn-primary" id="saveDedBtn">ذخیره</button>'
+    });
+    document.getElementById('saveDedBtn').onclick = function(){
+      const record = { id: Utils.uid('ded'), employeeId: document.getElementById('f_employeeId').value,
+        title: document.getElementById('f_title').value.trim(),
+        amount: Utils.toNum(document.getElementById('f_amount').value),
+        month: Utils.toNum(document.getElementById('f_month').value), year: Utils.toNum(document.getElementById('f_year').value) };
+      Store.deductions.push(record); Store.save('deductions'); Store.log('ثبت کسر جدید انجام شد');
+      Toast.show('کسر ثبت شد','success'); Modal.close(); Router.render_deductions();
+    };
+  },
+
+  openBenefitForm(){
+    const empOptions = Store.employees.map(function(e){ return '<option value="'+e.id+'">'+e.code+' - '+e.firstName+' '+e.lastName+'</option>'; }).join('');
+    const t = Jalali.today(); const jy = t[0], jm = t[1];
+    Modal.open({
+      title:'ثبت مزایای جدید', bodyHtml:
+      '<div class="form-grid">'+
+        '<div class="field"><label>پرسنل <span class="req">*</span></label><select class="select" id="f_employeeId">'+empOptions+'</select></div>'+
+        field('عنوان مزایا','title','','text',true)+
+        field('مبلغ','amount',0,'number',true)+
+        field('ماه','month',jm,'number',true)+
+        field('سال','year',jy,'number',true)+
+      '</div>',
+      footHtml:'<button class="btn btn-ghost" onclick="Modal.close()">انصراف</button><button class="btn btn-primary" id="saveBenBtn">ذخیره</button>'
+    });
+    document.getElementById('saveBenBtn').onclick = function(){
+      const record = { id: Utils.uid('ben'), employeeId: document.getElementById('f_employeeId').value,
+        title: document.getElementById('f_title').value.trim(),
+        amount: Utils.toNum(document.getElementById('f_amount').value),
+        month: Utils.toNum(document.getElementById('f_month').value), year: Utils.toNum(document.getElementById('f_year').value) };
+      Store.benefits.push(record); Store.save('benefits'); Store.log('ثبت مزایای جدید انجام شد');
+      Toast.show('مزایا ثبت شد','success'); Modal.close(); Router.render_benefits();
+    };
+  },
+
+  openMissionForm(){
+    const empOptions = Store.employees.map(function(e){ return '<option value="'+e.id+'">'+e.code+' - '+e.firstName+' '+e.lastName+'</option>'; }).join('');
+    Modal.open({
+      title:'ثبت مأموریت', bodyHtml:
+      '<div class="form-grid">'+
+        '<div class="field"><label>پرسنل <span class="req">*</span></label><select class="select" id="f_employeeId">'+empOptions+'</select></div>'+
+        field('مقصد','destination','','text',true)+
+        field('از تاریخ (شمسی)','fromDate',Jalali.todayStr(),'text',true)+
+        field('تا تاریخ (شمسی)','toDate',Jalali.todayStr(),'text',true)+
+        field('تعداد روز','days',1,'number',true)+
+      '</div>',
+      footHtml:'<button class="btn btn-ghost" onclick="Modal.close()">انصراف</button><button class="btn btn-primary" id="saveMisBtn">ذخیره</button>'
+    });
+    document.getElementById('saveMisBtn').onclick = function(){
+      const record = { id: Utils.uid('mis'), employeeId: document.getElementById('f_employeeId').value,
+        destination: document.getElementById('f_destination').value.trim(),
+        fromDate: document.getElementById('f_fromDate').value.trim(),
+        toDate: document.getElementById('f_toDate').value.trim(),
+        days: Utils.toNum(document.getElementById('f_days').value) };
+      Store.missions.push(record); Store.save('missions'); Store.log('ثبت مأموریت جدید انجام شد');
+      Toast.show('مأموریت ثبت شد','success'); Modal.close(); Router.render_mission();
+    };
+  },
+};
+
+function field(label,key,value,type,required,placeholder){
+  return '<div class="field"><label>'+label+' '+(required?'<span class="req">*</span>':'')+'</label>'+
+    '<input class="input" id="f_'+key+'" type="'+(type||'text')+'" value="'+(value!==undefined&&value!==null?value:'')+'" '+(placeholder?('placeholder="'+placeholder+'"'):'')+'>'+
+    '<span class="err-msg">مقدار وارد شده معتبر نیست</span></div>';
+}
+function selectField(label,key,value,options){
+  return '<div class="field"><label>'+label+'</label><select class="select" id="f_'+key+'">'+
+    options.map(function(o){ return '<option '+(o===value?'selected':'')+'>'+o+'</option>'; }).join('')+
+  '</select></div>';
+}
+function info(label,value){
+  return '<div class="field"><label>'+label+'</label><div style="padding:8px 0;font-weight:700">'+(value!=null&&value!==''?value:'-')+'</div></div>';
+}
+function markFieldError(key){
+  const input = document.getElementById('f_'+key);
+  if(input) input.closest('.field').classList.add('has-error');
+}
+function clearFieldErrors(){
+  document.querySelectorAll('.field.has-error').forEach(function(f){ f.classList.remove('has-error'); });
+}
+
+/* ---------------------------------------------------------------------------------------
+   12) تنظیمات (Settings Panels)
+--------------------------------------------------------------------------------------- */
+const Settings = {
+  renderPanel(tab){
+    const s = Store.settings;
+    const panels = document.getElementById('settingsPanels');
+    if(tab==='general'){
+      panels.innerHTML =
+        '<div class="card">'+
+          '<div class="panel-title"><h3>اطلاعات شرکت</h3></div>'+
+          '<div class="form-grid">'+
+            field('نام شرکت','companyName',s.companyName)+
+            field('واحد پول','currencyLabel',s.currencyLabel)+
+            '<div class="field"><label>لوگوی شرکت</label><input type="file" class="input" id="f_logoFile" accept="image/*"></div>'+
+          '</div>'+
+          '<div class="field field-full" style="margin-top:12px"><label>آدرس شرکت</label><textarea class="input" id="f_companyAddress" rows="2">'+Utils.escapeHtml(s.companyAddress)+'</textarea></div>'+
+          '<button class="btn btn-primary" id="saveGeneralBtn" style="margin-top:14px">ذخیره تنظیمات</button>'+
+        '</div>';
+      let logoData = s.companyLogo;
+      document.getElementById('f_logoFile').onchange = function(e){
+        const file = e.target.files[0]; if(!file) return;
+        const reader = new FileReader(); reader.onload = function(){ logoData = reader.result; }; reader.readAsDataURL(file);
+      };
+      document.getElementById('saveGeneralBtn').onclick = function(){
+        s.companyName = document.getElementById('f_companyName').value.trim();
+        s.currencyLabel = document.getElementById('f_currencyLabel').value.trim() || 'تومان';
+        s.companyAddress = document.getElementById('f_companyAddress').value.trim();
+        s.companyLogo = logoData;
+        Store.save('settings');
+        document.getElementById('brandName').textContent = s.companyName;
+        document.getElementById('brandMark').textContent = s.companyName[0]||'ح';
+        Toast.show('تنظیمات عمومی ذخیره شد','success');
+      };
+    }
+    else if(tab==='appearance'){
+      const colors = ['#C9974C','#2E6F9E','#1E8E5A','#C1442A','#7C5CBF','#0E4B4F'];
+      panels.innerHTML =
+        '<div class="card">'+
+          '<div class="panel-title"><h3>ظاهر برنامه</h3></div>'+
+          '<div class="field" style="margin-bottom:16px">'+
+            '<label>حالت نمایش</label>'+
+            '<div style="display:flex;align-items:center;gap:10px;margin-top:6px">'+
+              '<span class="small muted">روشن</span>'+
+              '<div class="switch '+(s.theme==='dark'?'on':'')+'" id="themeSwitch"></div>'+
+              '<span class="small muted">تیره</span>'+
+            '</div>'+
+          '</div>'+
+          '<div class="field" style="margin-bottom:16px">'+
+            '<label>رنگ اصلی (Accent)</label>'+
+            '<div style="display:flex;gap:10px;margin-top:8px">'+
+              colors.map(function(c){ return '<span class="color-dot '+(s.accentColor===c?'active':'')+'" data-c="'+c+'" style="background:'+c+'"></span>'; }).join('')+
+            '</div>'+
+          '</div>'+
+          '<div class="field" style="max-width:280px">'+
+            '<label>اندازه فونت ('+s.fontSize+'px)</label>'+
+            '<input type="range" id="fontSizeRange" min="13" max="18" value="'+s.fontSize+'" style="width:100%">'+
+          '</div>'+
+        '</div>';
+      document.getElementById('themeSwitch').onclick = function(){
+        const next = s.theme==='dark'?'light':'dark';
+        s.theme = next; Store.save('settings');
+        document.documentElement.setAttribute('data-theme', next);
+        document.getElementById('themeToggle').innerHTML = '<svg class="icon"><use href="#'+(next==='dark'?'ic-sun':'ic-moon')+'"/></svg>';
+        Settings.renderPanel('appearance');
+      };
+      document.querySelectorAll('.color-dot').forEach(function(d){
+        d.onclick = function(){ s.accentColor = d.dataset.c; Store.save('settings'); document.documentElement.style.setProperty('--accent', s.accentColor); Settings.renderPanel('appearance'); };
+      });
+      document.getElementById('fontSizeRange').oninput = function(e){
+        s.fontSize = +e.target.value; document.documentElement.style.fontSize = s.fontSize+'px'; Store.save('settings');
+      };
+    }
+    else if(tab==='formula'){
+      const items = [
+        ['minWage','حداقل دستمزد ماهانه'],['housingAllowance','حق مسکن پیش‌فرض'],['foodVoucher','بن کارگری پیش‌فرض'],
+        ['childAllowanceRate','نرخ حق اولاد (کسر از ۱ - نسبت به حداقل دستمزد به ازای هر فرزند)'],
+        ['marriageAllowanceRate','نرخ حق تأهل (کسر از ۱ - نسبت به حداقل دستمزد)'],
+        ['workingDaysPerMonth','تعداد روز کاری ماه'],['workingHoursPerDay','ساعت کاری روزانه'],
+        ['overtimeMultiplier','ضریب اضافه‌کاری'],['nightShiftMultiplier','ضریب شب‌کاری'],
+        ['fridayMultiplier','ضریب جمعه‌کاری'],['holidayMultiplier','ضریب تعطیل‌کاری'],['missionDailyAmount','فوق‌العاده روزانه مأموریت'],
+        ['insuranceEmployeeRate','نرخ بیمه سهم کارگر (کسر از ۱)'],['insuranceEmployerRate','نرخ بیمه سهم کارفرما (کسر از ۱)'],
+        ['unemploymentInsuranceRate','نرخ بیمه بیکاری (کسر از ۱)'],['insuranceCeiling','سقف حقوق مشمول بیمه'],
+        ['taxMonthlyExemption','سقف معافیت مالیاتی ماهانه'],['eidiMultiplier','ضریب محاسبه عیدی'],['eidiCap','سقف عیدی']
+      ];
+      panels.innerHTML =
+        '<div class="card">'+
+          '<div class="panel-title"><h3>پارامترهای فرمول حقوق، بیمه و مالیات</h3><span class="hint">در صورت تغییر قوانین فقط همین بخش ویرایش شود</span></div>'+
+          '<div class="form-grid">'+items.map(function(it){ return field(it[1],it[0],s[it[0]],'number'); }).join('')+'</div>'+
+          '<button class="btn btn-primary" id="saveFormulaBtn" style="margin-top:14px">ذخیره فرمول‌ها</button>'+
+        '</div>';
+      document.getElementById('saveFormulaBtn').onclick = function(){
+        items.forEach(function(it){ s[it[0]] = Utils.toNum(document.getElementById('f_'+it[0]).value); });
+        Store.save('settings'); Toast.show('پارامترهای محاسباتی ذخیره شد','success');
+      };
+    }
+    else if(tab==='tax'){
+      panels.innerHTML =
+        '<div class="card">'+
+          '<div class="panel-title"><h3>جدول پلکانی مالیات</h3><span class="hint">مبالغ سقف ماهانه به تومان</span></div>'+
+          '<div id="taxBracketsEditor"></div>'+
+          '<button class="btn btn-outline btn-sm" id="addBracketBtn" style="margin-top:10px"><svg class="icon icon-sm"><use href="#ic-plus"/></svg> افزودن پلکان</button>'+
+          '<div class="divider"></div>'+
+          '<button class="btn btn-primary" id="saveTaxBtn">ذخیره جدول مالیات</button>'+
+        '</div>';
+      Settings.renderBracketEditor();
+      document.getElementById('addBracketBtn').onclick = function(){
+        s.taxBrackets.splice(s.taxBrackets.length-1, 0, {upTo: 0, rate: 0});
+        Settings.renderBracketEditor();
+      };
+      document.getElementById('saveTaxBtn').onclick = function(){
+        const rows = document.querySelectorAll('.bracket-row');
+        const newBrackets = [];
+        rows.forEach(function(r){
+          const upToVal = r.querySelector('.b-upto').value;
+          const rate = Utils.toNum(r.querySelector('.b-rate').value);
+          newBrackets.push({ upTo: upToVal===''? null : Utils.toNum(upToVal), rate: rate });
+        });
+        s.taxBrackets = newBrackets; Store.save('settings');
+        Toast.show('جدول مالیات ذخیره شد','success');
+      };
+    }
+  },
+  renderBracketEditor(){
+    const s = Store.settings;
+    const el = document.getElementById('taxBracketsEditor');
+    el.innerHTML = s.taxBrackets.map(function(b,i){
+      return '<div class="bracket-row" style="display:flex;gap:10px;align-items:center;margin-bottom:8px">'+
+        '<input class="input b-upto" style="flex:1" type="number" placeholder="نامحدود = خالی" value="'+(b.upTo===null?'':b.upTo)+'">'+
+        '<input class="input b-rate" style="width:100px" type="number" value="'+b.rate+'"> <span class="small muted">٪</span>'+
+        '<button class="act-btn danger" data-i="'+i+'"><svg class="icon icon-sm"><use href="#ic-trash"/></svg></button>'+
+      '</div>';
+    }).join('');
+    el.querySelectorAll('[data-i]').forEach(function(btn){
+      btn.onclick = function(){ s.taxBrackets.splice(+btn.dataset.i,1); Settings.renderBracketEditor(); };
+    });
+  }
+};
+
+/* ---------------------------------------------------------------------------------------
+   13) فیش حقوقی
+--------------------------------------------------------------------------------------- */
+const Payslip = {
+  open(employeeId, jy, jm){
+    const emp = Store.employees.find(function(e){ return e.id===employeeId; });
+    let run = Store.payrollRuns.find(function(r){ return r.employeeId===employeeId && r.year===jy && r.month===jm; });
+    if(!run) run = PayrollEngine.calcForEmployee(emp, jy, jm);
+    const html = Payslip.buildHtml(emp, run, jy, jm);
+    Modal.open({
+      title:'فیش حقوقی', size:'modal-lg',
+      bodyHtml: '<div id="payslipContent">'+html+'</div>',
+      footHtml: '<button class="btn btn-ghost" onclick="Modal.close()">بستن</button><button class="btn btn-primary" id="printSlipBtn"><svg class="icon icon-sm"><use href="#ic-print"/></svg> چاپ فیش</button>'
+    });
+    document.getElementById('printSlipBtn').onclick = function(){
+      document.getElementById('printArea').innerHTML = html;
+      document.getElementById('printArea').style.display='block';
+      window.print();
+      setTimeout(function(){ document.getElementById('printArea').style.display='none'; }, 300);
+    };
+  },
+  buildHtml(emp, r, jy, jm){
+    const s = Store.settings;
+    const seed = (emp.nationalId||'0000').split('').reduce(function(a,c){ return a+c.charCodeAt(0); },0);
+    return '<div class="payslip">'+
+      '<div class="payslip-head">'+
+        '<div class="co">'+
+          (s.companyLogo?'<img src="'+s.companyLogo+'" style="width:46px;height:46px;border-radius:10px;object-fit:cover">':'')+
+          '<div><b>'+Utils.escapeHtml(s.companyName)+'</b><span>'+Utils.escapeHtml(s.companyAddress)+'</span></div>'+
+        '</div>'+
+        '<div class="payslip-title"><b>فیش حقوقی</b><span>'+Jalali.monthNames[jm-1]+' '+jy+'</span></div>'+
+      '</div>'+
+      '<div class="payslip-grid">'+
+        '<div><b>نام و نام‌خانوادگی</b>'+emp.firstName+' '+emp.lastName+'</div>'+
+        '<div><b>کد پرسنلی</b>'+emp.code+'</div>'+
+        '<div><b>کد ملی</b>'+emp.nationalId+'</div>'+
+        '<div><b>سمت / واحد</b>'+(emp.position||'-')+' / '+(emp.unit||'-')+'</div>'+
+        '<div><b>بانک</b>'+(emp.bank||'-')+'</div>'+
+        '<div><b>شماره حساب</b>'+(emp.accountNo||'-')+'</div>'+
+        '<div><b>تاریخ استخدام</b>'+(emp.hireDate||'-')+'</div>'+
+        '<div><b>تاریخ صدور</b>'+Jalali.todayStr()+'</div>'+
+      '</div>'+
+      '<table>'+
+        '<thead><tr><th>شرح مزایا</th><th>مبلغ ('+s.currencyLabel+')</th><th>شرح کسورات</th><th>مبلغ ('+s.currencyLabel+')</th></tr></thead>'+
+        '<tbody>'+
+          '<tr><td>حقوق پایه و مزایای ثابت (بر اساس کارکرد)</td><td>'+Utils.fmt(r.presenceBasedPay)+'</td><td>بیمه سهم کارگر</td><td>'+Utils.fmt(r.insuranceEmployee)+'</td></tr>'+
+          '<tr><td>اضافه‌کاری</td><td>'+Utils.fmt(r.overtimePay)+'</td><td>مالیات حقوق</td><td>'+Utils.fmt(r.tax)+'</td></tr>'+
+          '<tr><td>شب‌کاری / جمعه‌کاری / تعطیل‌کاری</td><td>'+Utils.fmt(r.nightPay+r.fridayPay+r.holidayPay)+'</td><td>قسط وام</td><td>'+Utils.fmt(r.loanInstallment)+'</td></tr>'+
+          '<tr><td>فوق‌العاده مأموریت</td><td>'+Utils.fmt(r.missionPay)+'</td><td>سایر کسورات</td><td>'+Utils.fmt(r.monthDeductions)+'</td></tr>'+
+          '<tr><td>سایر مزایای ماه</td><td>'+Utils.fmt(r.monthBenefits)+'</td><td>کسر تأخیر/تعجیل</td><td>'+Utils.fmt(r.delayDeduct)+'</td></tr>'+
+        '</tbody>'+
+      '</table>'+
+      '<div class="totals"><span>جمع حقوق ناخالص: '+Utils.fmt(r.grossSalary)+'</span><span>خالص قابل پرداخت: '+Utils.fmt(r.netPay)+' '+s.currencyLabel+'</span></div>'+
+      '<div class="signs"><div>امضای کارمند</div><div>امضای حسابدار</div><div>امضای مدیر مالی</div></div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">'+
+        '<span class="mono small" style="color:#888">کد پیگیری: PS-'+jy+String(jm).padStart(2,'0')+'-'+emp.code+'</span>'+
+        QR.svg('PS-'+jy+jm+'-'+emp.code+'-'+r.netPay, seed)+
+      '</div>'+
+    '</div>';
+  }
+};
+
+/* تولید یک تصویر شبه بارکد/QR ساده و بدون کتابخانه خارجی (صرفاً جنبه تزئینی/شناسایی چاپی) */
+const QR = {
+  svg(text, seed){
+    let hash = seed || 0;
+    for(let i=0;i<text.length;i++) hash = (hash*31 + text.charCodeAt(i)) >>> 0;
+    const size = 10, cell = 6;
+    let rects = '';
+    let h = hash;
+    for(let y=0;y<size;y++){
+      for(let x=0;x<size;x++){
+        h = (h*1103515245 + 12345) >>> 0;
+        if(h % 2 === 0) rects += '<rect x="'+(x*cell)+'" y="'+(y*cell)+'" width="'+cell+'" height="'+cell+'"/>';
+      }
+    }
+    return '<svg class="qr" viewBox="0 0 '+(size*cell)+' '+(size*cell)+'" style="fill:#1a1a1a">'+rects+'</svg>';
+  }
+};
+
+/* ---------------------------------------------------------------------------------------
+   14) میانبرهای صفحه‌کلید
+--------------------------------------------------------------------------------------- */
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){ Modal.close(); CtxMenu.close(); }
+  if((e.ctrlKey||e.metaKey) && e.key==='k'){ e.preventDefault(); document.getElementById('globalSearch').focus(); }
+});
+
+/* ---------------------------------------------------------------------------------------
+   15) راه‌اندازی برنامه
+--------------------------------------------------------------------------------------- */
+window.addEventListener('DOMContentLoaded', function(){
+  App.init();
+  document.getElementById('themeToggle').innerHTML = '<svg class="icon"><use href="#'+(Store.settings.theme==='dark'?'ic-sun':'ic-moon')+'"/></svg>';
+});
+window.addEventListener('resize', Utils.debounce(function(){ if(App.state.route==='dashboard') Router.render_dashboard(); }, 250));
+</script>
+</body>
+</html>
